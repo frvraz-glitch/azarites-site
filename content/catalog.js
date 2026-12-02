@@ -33,14 +33,14 @@ export const PRODUCTS = [
   {
     slug: 'azarites-app', type: 'membership', status: 'live', featured: true,
     title: 'Azarites Membership',
-    tagline: 'The Azarites app, the fellowship and the Letter, in one place.',
+    tagline: 'Month one is RITES 30: thirty days, one act a day, from Friday 1 January.',
     image: '/assets/mark-3d-chrome.webp',
     description: [
-      'Your private Azarites app inside azarites.com: Faith, Fitness, Family and Field, with a plain-words guide on every screen.',
-      'RITES 30: thirty days, one act a day, each block a little heavier.',
+      'RITES 30, walked day by day in the app from Friday 1 January 2027: one act a day, each week a little heavier.',
+      'Your private Azarites app inside azarites.com, across the five RITES: Spirit, Soul, Soma, Social and Steward, with a plain-words guide on every screen.',
       'The AI Coach beside you, built to point you to Christ, not to itself.',
       'The prayer wall and a direct line to Coach Az.',
-      'Your data is private to you. Cancel in one click, any time.',
+      'Try it for one month. Your data is private to you. Cancel in one click, any time.',
     ],
     prices: [
       { id: 'monthly', label: 'Monthly', amount: 2000, interval: 'month' },
@@ -81,36 +81,6 @@ export const PRODUCTS = [
     questions: ['What face of life feels hardest right now?', 'What do you hope is different in six weeks?', 'Where are you on Instagram or YouTube, if anywhere?'],
   },
 
-  // ---------- cohorts ----------
-  {
-    slug: 'temple-101', type: 'cohort', status: 'waitlist',
-    title: 'Temple 101',
-    tagline: 'Seven weeks. Four faces. Ten places.',
-    image: '/assets/orbit/indigo-0.webp',
-    description: [
-      'A seven-week cohort across the four faces: spirit, soul, body and relationships.',
-      'One call a week, daily portions in the Azarites app, and an audit at the end.',
-      'Count the cost up front (Luke 14:28). Join the waitlist to hear first when dates are set.',
-    ],
-    prices: [{ id: 'once', label: 'Cohort place', amount: 19700 }],
-    seats: 10,
-    grants: ['temple-101', 'app'],
-    accessDays: 90,
-  },
-  {
-    slug: 'founding-7x7', type: 'cohort', status: 'waitlist',
-    title: 'Azarites 7x7: founding cohort',
-    tagline: 'Seven by seven. Ten founding places. February 2027.',
-    image: '/assets/orbit/indigo-3.webp',
-    description: [
-      'Forty-nine days in blocks of seven, walked together.',
-      'Ten founding places. Starts February 2027.',
-    ],
-    prices: [{ id: 'once', label: 'Founding place', amount: 29700 }],
-    seats: 10,
-    grants: ['founding-7x7', 'app'],
-    accessDays: 90,
-  },
 
   // ---------- free tools (lead magnets: email in, download out) ----------
   // Filled from the finished resources. Files under /assets are public static files.
@@ -141,40 +111,13 @@ export const PRODUCTS = [
     kitTag: 'lead: our-god-is', upsell: 'azarites-app',
   },
   {
-    slug: 'four-faces-wallpapers', type: 'free', status: 'live',
-    title: 'Four Faces wallpapers',
-    tagline: 'Spirit, Soul, Soma, Social. One lock screen for each face.',
-    image: '/assets/free/faces-cover.jpg',
-    description: ['Four phone wallpapers (1080×1920), one for each face of the whole man.'],
-    files: [{ name: 'Four Faces wallpapers (4 images, zip)', path: '/assets/free/Azarites-Four-Faces-Wallpapers.zip' }],
-    kitTag: 'lead: four-faces', upsell: 'azarites-app',
-  },
-  {
     slug: 'rites-30-field-guide', type: 'free', status: 'live',
     title: 'RITES 30 Field Guide',
     tagline: 'Thirty days, one act a day. The whole walk on paper.',
     image: '/assets/orbit/indigo-1.webp',
-    description: ['The field guide for RITES 30: the thirty acts, the weekly rhythm and how to look back.'],
+    description: ['The field guide for RITES 30: the thirty acts, the weekly rhythm and how to look back.', 'RITES 30 starts Friday 1 January 2027. Walk it on paper, or day by day in the Azarites app.'],
     files: [{ name: 'Azarites RITES 30 Field Guide (PDF)', path: '/assets/guides/Azarites-RITES-30-Field-Guide.pdf' }],
     kitTag: 'lead: rites-30-field-guide', upsell: 'azarites-app',
-  },
-  {
-    slug: 'temple-maxxing', type: 'free', status: 'live',
-    title: 'Temple Maxxing Tier List',
-    tagline: 'Not every habit is equal. Build from the top tier down.',
-    image: '/assets/orbit/indigo-2.webp',
-    description: ['Twelve habits in four tiers. Build from the top down.', 'A teaching order for the body, with your identity kept out of it: you are not maxxing to earn a love you already have.'],
-    files: [{ name: 'Azarites Temple Maxxing Tier List (PDF)', path: '/assets/guides/Azarites-Temple-Maxxing-Tier-List.pdf' }],
-    kitTag: 'lead: temple-maxxing', upsell: 'azarites-app',
-  },
-  {
-    slug: 'habits-10-10', type: 'free', status: 'live',
-    title: '10/10 Habits',
-    tagline: 'Ten small habits, tracked for thirty days.',
-    image: '/assets/orbit/indigo-4.webp',
-    description: ['Ten small habits across the whole of life on one page, with a 30-day tracker.', 'Print it or keep it on your phone. Sundays are shaded: rest counts.'],
-    files: [{ name: 'Azarites 10/10 Habits (PDF)', path: '/assets/guides/Azarites-10-10-Habits.pdf' }],
-    kitTag: 'lead: 10-10-habits', upsell: 'azarites-app',
   },
   {
     slug: 'wallpaper-hidden-with-christ', type: 'free', status: 'live',
