@@ -86,7 +86,7 @@ On claude.ai the app used your Claude plan; on azarites.com each answer is bille
 | `claude-sonnet-5-5` | about 0.01 | about 4,000 | Strong, half the cost |
 | `claude-haiku-5-5` | about 0.0006 | about 65,000 | Cheapest; lighter judgement |
 
-At A$20 a month per member, a member asking three questions a day costs about US$1.80 a month on Opus, US$0.90 on Sonnet, or under US$0.10 on Haiku.
+At the A$30 founding rate, a member asking three questions a day costs about US$1.80 a month on Opus, US$0.90 on Sonnet, or under US$0.10 on Haiku.
 The functions install the official Anthropic SDK from `package.json` automatically on each Cloudflare build.
 
 ## Step 7. Kit (the Letter)

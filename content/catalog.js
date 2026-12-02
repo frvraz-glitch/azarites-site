@@ -43,7 +43,7 @@ export const PRODUCTS = [
       'Try it for one month. Your data is private to you. Cancel in one click, any time.',
     ],
     prices: [
-      { id: 'monthly', label: 'Monthly', amount: 2000, interval: 'month' },
+      { id: 'monthly', label: 'Founding rate', amount: 3000, interval: 'month' },
     ],
     grants: ['app', 'letter', 'ai:coach-az', 'app-guide'],
   },
