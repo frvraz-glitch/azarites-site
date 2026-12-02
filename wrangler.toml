@@ -1,0 +1,25 @@
+# Cloudflare Pages project for azarites.com (static site + Pages Functions + D1 + R2).
+# Secrets are NOT kept here. Set them in Cloudflare → Pages → azarites → Settings → Variables and Secrets
+# (see .env.example for every name), or locally in .dev.vars (git-ignored).
+name = "azarites"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+SITE_URL = "https://azarites.com"
+CURRENCY = "aud"
+OWNER_TZ = "Australia/Brisbane"
+AI_MODEL = "claude-opus-5-5"     # or claude-sonnet-5-5 / claude-haiku-5-5 (see SETUP.md, step 6)
+AI_EFFORT = "low"
+AI_MONTHLY_BUDGET_USD = "40"     # the AI Coach rests when the month's spend reaches this
+AI_DAILY_PER_MEMBER = "30"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "azarites"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "azarites-files"

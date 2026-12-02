@@ -1,0 +1,13 @@
+# Link-in-bio short links: each channel lands on the home page tagged with where it came from.
+/ig      /?utm_source=instagram&utm_medium=bio   302
+/fb      /?utm_source=facebook&utm_medium=bio    302
+/tt      /?utm_source=tiktok&utm_medium=bio      302
+/yt      /?utm_source=youtube&utm_medium=bio     302
+/audit   /free/alignment-audit?utm_medium=keyword 302
+/join-app /join/ 301
+/app      /app/   301
+/admin    /admin/  301
+
+# Pretty product pages
+/shop/:slug   /p/   200
+/free/:slug   /p/   200

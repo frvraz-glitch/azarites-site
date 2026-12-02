@@ -1,0 +1,12 @@
+/* Brings the member app into the azarites.com look (chrome mono on Comet Night, 27 Nov 2026): black ground,
+   silver lines, white as the one accent, square-ish corners. Loaded after the app's own CSS by scripts/sync-app.sh.
+   Pillar colours stay: they carry meaning. Delete this file's <link> in sync-app.sh to return to the app's own look. */
+:root{
+  --bg:#060607; --bg2:#0B0B0C;
+  --panel:rgba(14,15,17,.92); --panel-solid:#0E0F11;
+  --line:#24262B; --line2:#34373E;
+  --text:#F2F0EC; --soft:#D6D8DD; --muted:#A2A7B0;
+  --amber:#FFFFFF; --amber-dim:rgba(255,255,255,.10);
+  --radius:4px;
+}
+html,body{background:#060607!important}

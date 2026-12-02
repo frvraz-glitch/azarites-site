@@ -1,0 +1,39 @@
+feature,area,priority,original,clone,notes
+Store front with product cards,store,must,yes,yes,/shop
+Product page per type,store,must,yes,yes,/shop/<slug> and /free/<slug>
+Free product for an email (lead magnet),store,must,yes,yes,Kit tag + email with files
+Digital downloads (paid),store,must,yes,yes,R2 + access check; no paid files uploaded yet
+Bundles,store,should,yes,yes,catalog type bundle; draft until files exist
+Courses (sections lessons progress),store,must,yes,yes,/learn; one draft course
+Cohorts with seats and waitlist,store,must,yes,yes,waitlist live; seats shown
+Coaching with application first,store,must,yes,yes,/api/apply + admin accept + payment link
+Paid calls with booking and time hold,store,must,yes,yes,Mon–Thu Brisbane; 10–31 min hold; unique slot index
+Memberships monthly/yearly,store,must,yes,yes,Stripe Billing; yearly price not set
+Paid newsletter,store,should,yes,yes,in membership; standalone draft
+Custom AI product,store,should,yes,yes,/ask with knowledge brief; in membership
+Community,store,should,yes,yes,the app's prayer wall and coach DMs
+Payment links any amount,store,should,yes,yes,signed links from admin
+One-step checkout card Apple Pay Google Pay,checkout,must,yes,yes,Stripe Checkout
+PayPal,checkout,should,yes,yes,one-time only
+Coupons,checkout,should,yes,yes,Stripe promotion codes
+Order bumps,checkout,should,yes,yes,one-time bumps only
+One-click upsells after checkout,checkout,should,yes,yes,saved card off-session
+Thank-you page routing,checkout,should,yes,yes,membership → profile set-up
+Waitlist that opens on a date,checkout,could,yes,no,manual switch for now
+Free trials,checkout,could,yes,no,add trial_period_days when wanted
+Payment plans,checkout,could,yes,no,
+Tax,checkout,should,yes,yes,STRIPE_TAX=1 turns on Stripe Tax
+Buyer library one login,account,must,yes,yes,/account
+Magic link sign-in,account,must,unknown,yes,email link + 6-digit code
+Google and Apple sign-in,account,must,no,yes,
+Mobile SMS sign-in,account,should,no,yes,Twilio Verify
+One-click cancel,account,must,unknown,yes,Stripe portal
+Delete account,account,must,unknown,yes,
+Private member app,app,must,no,yes,server-gated /app
+Email broadcasts and sequences,email,should,yes,no,stays in Kit
+Checkout recovery emails,email,could,yes,no,
+Analytics revenue by source,admin,must,yes,yes,/admin funnel tab
+Affiliates,admin,could,yes,no,
+Customer import,admin,could,yes,yes,admin manual grant
+Eden marketplace,skip,skip,yes,no,their network
+Social scheduling and Discover,skip,skip,yes,no,their data

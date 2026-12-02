@@ -1,0 +1,34 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><title>Azarites 10/10 Habits</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="_base.css">
+<style>
+table{width:100%;border-collapse:collapse;margin-top:2mm}
+th{font:500 6.5pt "JetBrains Mono",monospace;color:#6B7079;text-align:center;padding:0 0 2mm;font-weight:500}
+th.h{text-align:left;letter-spacing:.2em}
+td{border-top:1px solid #E6E7EA;padding:2.3mm 0;vertical-align:middle}
+td.n{font:500 8pt "JetBrains Mono",monospace;color:#8E939C;width:7mm}
+td.t{font-size:10pt;font-weight:600;width:52mm;padding-right:2mm}
+td.c{text-align:center;width:3.6mm}
+td.c i{display:inline-block;width:3mm;height:3mm;border:1px solid #9EA3AB}
+td.c.s i{background:#E6E7EA;border-color:#C9CCD2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:8mm}
+.two p{margin:1.5mm 0 0;font-size:9.5pt}
+.verse{margin-top:8mm;font-size:10pt;color:#3A3D44}
+</style></head><body><div class="page">
+<div class="band"><img class="mark" src="mark.webp" alt=""><p class="lab">Azarites · Free tool</p><h1>The 10/10 <span>Habits</span></h1>
+<p>Ten small habits across the whole of life, tracked for thirty days. Tick each one you keep. Aim for progress, not perfection.</p></div>
+<div class="body">
+<table id="t"><thead><tr><th class="h" colspan="2">Habit</th></tr></thead><tbody></tbody></table>
+<div class="two">
+<div class="box"><p class="lab">How to use it</p><p>Start on a Monday. Tick each habit you keep that day. Shaded squares fall on Sundays, the Sabbath: rest counts.</p></div>
+<div class="box"><p class="lab">Look back</p><p>Count your ticks at the end of each week. Pick the one habit you missed most and keep that one first next week. Never miss twice.</p></div>
+</div>
+<p class="verse"><i>“Whatever you do, work at it with your whole being, as for the Lord and not for men”</i> Colossians 3:23</p>
+</div>
+<div class="foot"><b>AZARITES</b><span>azarites.com</span><span>Loved, not earned</span></div>
+</div>
+<script>
+const H=['Word before world','Pray on paper','Train or walk','Protein at every meal','One honest hour','Phone out of the bedroom','In bed by 9:30','One act of love','Tithe and save first','Sabbath, once a week'];
+const thead=document.querySelector('thead tr');for(let d=1;d<=30;d++){const th=document.createElement('th');th.textContent=d;thead.appendChild(th);}
+const tb=document.querySelector('tbody');H.forEach((h,i)=>{const tr=document.createElement('tr');tr.innerHTML=`<td class="n">${String(i+1).padStart(2,'0')}</td><td class="t">${h}</td>`+Array.from({length:30},(_,d)=>`<td class="c${(d+1)%7===0?' s':''}"><i></i></td>`).join('');tb.appendChild(tr);});
+</script></body></html>

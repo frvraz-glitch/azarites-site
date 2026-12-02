@@ -1,0 +1,8 @@
+{
+  "name": "azarites-site",
+  "private": true,
+  "description": "azarites.com: store, sign-in and the private member app (Cloudflare Pages Functions).",
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.10.0"
+  }
+}

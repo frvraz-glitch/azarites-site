@@ -1,0 +1,53 @@
+// Frame · Transform: what the Truth says about what you're carrying.
+// Each kind: lie it often tells, truths [passage, the truth in one line], a declaration (always from a passage), and a tool.
+// Truth lines are short paraphrases (NKJV sense), each addressed to believers in its own context. Marked for Sefiel's check.
+export const KINDS = [
+  { id: 'fear', name: 'Fear', lie: 'God is not with me in this, and it will undo me.',
+    truths: [['Psalm 56:3-4', 'When I am afraid, I will trust in God.'], ['2 Timothy 1:7', 'God has not given us a spirit of fear, but of power, love and a sound mind.'], ['1 John 4:16-18', 'Perfect love casts out fear.']],
+    declare: 'When I am afraid, I will trust in You. What can man do to me? (Psalm 56:3-4)',
+    tool: ['Slow your breathing', 'Long, slow out-breaths calm the body\'s alarm. Breathe in on "Abba", out on "I trust You".', '#/fitness/rest'] },
+  { id: 'worry', name: 'Worry', lie: 'If I stop turning this over, it will go wrong.',
+    truths: [['Philippians 4:6-7', 'Pray about everything with thanks, and God\'s peace will guard your heart and mind.'], ['1 Peter 5:6-7', 'Cast all your care on Him, because He cares for you.'], ['Matthew 6:31-34', 'Your Father knows what you need. Seek His kingdom first; today has enough.']],
+    declare: 'I cast this care on my Father, because He cares for me. (1 Peter 5:7)',
+    tool: ['Write it, then hand it over', 'Write the worry and one next step you can take. Then pray it, out loud, into God\'s hands. Writing worries down is a common part of evidence-based anxiety care.', '#/frame/thoughts'] },
+  { id: 'doubt', name: 'Doubt', lie: 'Real believers don\'t wrestle like this. God has gone quiet on me.',
+    truths: [['Mark 9:23-24', '"Lord, I believe; help my unbelief." Jesus answered that prayer.'], ['John 20:24-29', 'Jesus met Thomas in his doubt and showed him His wounds.'], ['Jude 20-22', 'Build yourself up in faith, pray in the Spirit, and show mercy to those who doubt.']],
+    declare: 'Lord, I believe. Help my unbelief. (Mark 9:24)',
+    tool: ['Bring the question into the light', 'Write the honest question, read one Gospel chapter, and ask a mature believer about it this week. Doubt shared with God and His people often becomes deeper faith.', '#/connect'] },
+  { id: 'shame', name: 'Shame and guilt', lie: 'I am too far gone. God is disappointed in me.',
+    truths: [['Romans 8:1', 'There is now no condemnation for those who are in Christ Jesus.'], ['1 John 1:8-9', 'If we confess our sins, He is faithful and just to forgive and cleanse us.'], ['Hebrews 12:1-2', 'Jesus endured the cross and despised its shame, for the joy set before Him.']],
+    declare: 'I confess it to You, and You are faithful to forgive and cleanse me. There is no condemnation for me in Christ Jesus. (1 John 1:9; Romans 8:1)',
+    tool: ['Confess, then tell one safe person', 'Name the sin to God plainly. If it is ongoing, tell one trusted believer (James 5:16). Secrets keep their grip in the dark.', '#/connect'] },
+  { id: 'attack', name: 'Spiritual attack', lie: 'The enemy is stronger than me. I have to fight this alone.',
+    truths: [['James 4:7-8', 'Submit to God. Resist the devil and he will flee. Draw near to God.'], ['Ephesians 6:10-18', 'Be strong in the Lord and stand in His armour: truth, righteousness, the gospel, faith, salvation, the Word, prayer.'], ['Colossians 2:13-15', 'At the cross Christ disarmed the powers and triumphed over them.'], ['1 John 4:4', 'He who is in you is greater than he who is in the world.']],
+    declare: 'I submit to God. In the name of Jesus I resist the devil. Christ has disarmed the powers at the cross, and I stand in His armour. (James 4:7; Colossians 2:15; Ephesians 6:10-11)',
+    tool: ['Stand, and don\'t stand alone', 'Pray this out loud, read Ephesians 6:10-18, put on worship, and message a mature believer or your pastor. Not every struggle is demonic: tiredness, hunger, isolation and unconfessed sin can feel like attack, so care for those too.', '#/connect'] },
+  { id: 'identity', name: 'Lies about me', lie: 'I am not enough. I will always be this way.',
+    truths: [['2 Corinthians 5:17', 'In Christ I am a new creation; the old has gone.'], ['Ephesians 2:8-10', 'I am saved by grace and made by God for good works He prepared.'], ['1 John 3:1-2', 'I am called a child of God, and that is what I am.']],
+    declare: 'I am a child of God, a new creation in Christ, His workmanship, made for good works He prepared. (1 John 3:1; 2 Corinthians 5:17; Ephesians 2:10)',
+    tool: ['Swap the sentence', 'Write the exact sentence you tell yourself, then rewrite it with what God says. Testing thoughts against what is true is the heart of CBT, which has strong evidence for low mood and anxiety.', '#/frame/thoughts'] },
+  { id: 'stronghold', name: 'A stronghold', lie: 'This pattern is who I am. It can\'t be broken.',
+    truths: [['2 Corinthians 10:3-5', 'God\'s weapons pull down strongholds: arguments raised against knowing Him, every thought brought captive to Christ.'], ['Romans 6:11-14', 'Count yourself dead to sin and alive to God. Sin shall not be your master.'], ['Galatians 5:1', 'Christ has set us free. Stand firm and don\'t take up the yoke again.']],
+    declare: 'Christ has set me free. Sin is not my master. I bring this thought captive to obey Christ. (Galatians 5:1; Romans 6:14; 2 Corinthians 10:5)',
+    tool: ['Name the pattern, plan the way out', 'Write when it starts (time, place, feeling), one change to that moment, and who will check in with you. Patterns break with truth, a plan and people, over time, by grace.', '#/connect'] },
+  { id: 'temptation', name: 'Temptation', lie: 'I can\'t say no to this.',
+    truths: [['1 Corinthians 10:13', 'God is faithful: no temptation beyond what you can bear, and He makes the way of escape.'], ['Hebrews 4:15-16', 'Jesus was tempted in every way, yet without sin. Come boldly for grace in time of need.'], ['Galatians 5:16', 'Walk by the Spirit and you will not carry out the desires of the flesh.']],
+    declare: 'God is faithful. He gives me the way out, and I take it now. I walk by the Spirit. (1 Corinthians 10:13; Galatians 5:16)',
+    tool: ['Take the way out, now', 'Change the place, put the phone in another room, move your body for ten minutes, and text someone. Changing the setting is one of the most reliable ways to break a habit loop.', '#/fitness'] },
+];
+
+// Frame · "What's on your heart today?": for each feeling, [passage, truth, declaration, one step]. Drafts for Sefiel's check.
+export const FEEL = {
+  Peaceful: ['Philippians 4:6-7', 'The peace of God guards your heart and mind in Christ Jesus.', 'Thank You for Your peace. I will guard it today and share it.', 'Write one thing God did that brought this peace, and tell someone about it.'],
+  Thankful: ['Psalm 103:1-5', 'Bless the Lord, and forget not all His benefits.', 'I will not forget what You have done for me.', 'Name three specific gifts from God today and thank Him out loud.'],
+  Hopeful: ['Romans 15:13', 'The God of hope fills you with joy and peace as you trust Him.', 'My hope is in You, and You fill me with joy and peace.', 'Take one step today toward what God has put on your heart.'],
+  Tired: ['Matthew 11:28-30', 'Come to Jesus, all who are weary, and He will give you rest.', 'I come to You, Jesus. You give me rest.', 'Plan an earlier night, step outside for ten minutes of daylight, and drop one non-essential task today.'],
+  Anxious: ['1 Peter 5:6-7', 'Cast all your care on Him, because He cares for you.', 'I cast this care on You, because You care for me.', 'Slow your breathing for two minutes (long out-breaths), then write the worry and one thing you can do about it.'],
+  Sad: ['Psalm 34:17-18', 'The Lord is near to the brokenhearted and saves the crushed in spirit.', 'You are near to me, Lord, in this sadness.', 'Tell God plainly what hurts, then reach out to one person today. If low mood lasts more than two weeks, see your doctor.'],
+  Angry: ['Ephesians 4:26-32', 'Be angry and do not sin; do not let the sun go down on your wrath. Be kind and forgiving, as God forgave you.', 'I give You this anger. It will not rule me, and I choose to forgive as I have been forgiven.', 'Pause before you speak or send anything. Move your body for ten minutes, then name what is underneath the anger.'],
+  Lonely: ['Hebrews 13:5-6', 'He has said, "I will never leave you nor forsake you."', 'You will never leave me nor forsake me. The Lord is my helper.', 'Message one person now, and plan to be with your church family this week.'],
+  Ashamed: ['Romans 8:1', 'There is now no condemnation for those who are in Christ Jesus.', 'I confess it to You, and You forgive and cleanse me. There is no condemnation for me in Christ.', 'Confess it to God by name. If it keeps happening, tell one trusted believer (James 5:16).'],
+  Overwhelmed: ['Psalm 61:1-3', 'When my heart is overwhelmed, lead me to the rock that is higher than I.', 'Lead me to the Rock that is higher than I. You are my refuge.', 'Write everything on your mind, circle the one thing for today, and let the rest wait.'],
+  Numb: ['Psalm 42:5-8', 'The psalmist asks his downcast soul why it is troubled, then tells it to hope in God.', 'Soul, hope in God. I will yet praise Him.', 'Get outside, move gently and be with someone. If numbness lasts more than two weeks, speak to your doctor or a counsellor.'],
+  Other: ['Psalm 62:8', 'Trust in Him at all times; pour out your heart before Him. God is a refuge for us.', 'I pour out my heart before You. You are my refuge.', 'Write it out to God in full, then go back to today\'s truth in Set your mind.'],
+};

@@ -1,0 +1,30 @@
+{
+  "name": "Azarites",
+  "short_name": "Azarites",
+  "description": "Grow with God in faith, fitness, family and field, with an eternal perspective.",
+  "start_url": "/app/#/home",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#0E1020",
+  "theme_color": "#0E1020",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/app/"
+}
