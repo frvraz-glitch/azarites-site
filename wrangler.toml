@@ -25,3 +25,20 @@ database_id = "5258fc22-46b9-4730-8d79-95110881df73"
 # [[r2_buckets]]
 # binding = "FILES"
 # bucket_name = "azarites-files"
+
+# Preview deployments (every branch except main): the store branch lives at https://store.azarites.pages.dev
+# so sign-in links, Stripe returns and OAuth callbacks come back to the preview, not to the live site.
+# Cloudflare doesn't inherit vars or bindings into an environment, so both are repeated here.
+[env.preview.vars]
+SITE_URL = "https://store.azarites.pages.dev"
+CURRENCY = "aud"
+OWNER_TZ = "Australia/Brisbane"
+AI_MODEL = "claude-opus-5-5"
+AI_EFFORT = "low"
+AI_MONTHLY_BUDGET_USD = "40"
+AI_DAILY_PER_MEMBER = "30"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "azarites"
+database_id = "5258fc22-46b9-4730-8d79-95110881df73"
