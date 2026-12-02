@@ -18,8 +18,10 @@ AI_DAILY_PER_MEMBER = "30"
 [[d1_databases]]
 binding = "DB"
 database_name = "azarites"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "5258fc22-46b9-4730-8d79-95110881df73"
 
-[[r2_buckets]]
-binding = "FILES"
-bucket_name = "azarites-files"
+# File storage for paid downloads (R2). Off until a paid download exists: R2 needs billing switched on.
+# To turn on: create the bucket "azarites-files" in Cloudflare R2, then uncomment these three lines.
+# [[r2_buckets]]
+# binding = "FILES"
+# bucket_name = "azarites-files"
