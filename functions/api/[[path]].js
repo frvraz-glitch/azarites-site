@@ -44,6 +44,8 @@ export async function onRequest(ctx) {
   } catch (e) {
     if (e instanceof HttpError) return fail(e.status, e.message);
     console.error('[api]', key, e?.stack || e);
+    // Stripe errors carry a status and a code (never the key), which makes a broken setup obvious at a glance.
+    if (e?.stripe) return fail(502, `Payment couldn't start (Stripe ${e.status}${e.stripe.code ? ' ' + e.stripe.code : ''}). Please try again shortly.`);
     return fail(500, 'Something went wrong. Please try again.');
   }
 }
