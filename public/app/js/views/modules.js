@@ -4,7 +4,7 @@ import { esc, head, PILLARS, PILLAR_IDS, toast } from '../ui.js';
 import { MODULES, isOn, setOn, onCount, CORE } from '../modules.js';
 import { rerender } from '../app.js';
 
-const GROUPS = [['home', 'Home', '#E0B84F'], ...PILLAR_IDS.map(p => [p, PILLARS[p].name, PILLARS[p].color])];
+const GROUPS = [['home', 'Home', '#FFFFFF'], ...PILLAR_IDS.map(p => [p, PILLARS[p].name, PILLARS[p].color])];
 
 export function render(params) {
   const only = GROUPS.find(g => g[0] === params[0]);

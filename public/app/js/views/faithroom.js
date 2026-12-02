@@ -70,9 +70,9 @@ const prayerRow = p => `<li class="prayer ${p.answered ? 'is-answered' : ''}"><b
 
 // ---------- Verse card maker ----------
 const BG = [
-  ['Night', '#0E1020', '#0E1020', '#F4EFE3', '#E0B84F'],
+  ['Night', '#0E1020', '#0E1020', '#F4EFE3', '#FFFFFF'],
   ['Cream', '#F5EFE0', '#F5EFE0', '#1B1D33', '#9A7A22'],
-  ['Dusk', '#2B2358', '#0E1020', '#F4EFE3', '#E0B84F'],
+  ['Dusk', '#2B2358', '#0E1020', '#F4EFE3', '#FFFFFF'],
 ];
 // 17 Nov 2026: the Cards tab uses the shared premium designer (library.js): four designs, three sizes, share or save.
 export function cardMaker() {

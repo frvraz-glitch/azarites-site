@@ -83,7 +83,7 @@ function radar(cur, last) {
   const axes = FACES.map((f, i) => { const [x, y] = pt(i, 10), [lx, ly] = pt(i, 12.4); return `<line x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,.12)"/><text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="10" fill="${f[3]}">${f[1]}</text>`; }).join('');
   return `<section class="card radar-card"><p class="eyebrow">The five pillars</p>
     <svg viewBox="-34 0 288 220" class="radar" role="img" aria-label="Scores: ${FACES.map(([, n], i) => n + ' ' + cv[i]).join(', ')}">${rings}${axes}
-      ${lv ? `<polygon points="${poly(lv)}" fill="none" stroke="#E0B84F" stroke-width="1.5" stroke-dasharray="4 3"/>` : ''}
+      ${lv ? `<polygon points="${poly(lv)}" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="4 3"/>` : ''}
       <polygon id="radar-cur" points="${poly(cv)}" fill="rgba(179,164,240,.25)" stroke="#b3a4f0" stroke-width="2"/></svg>
     <p class="muted small">${lv ? '<span class="gold-key"></span> dashed gold is last month. ' : ''}A map of where you are, not a measure of your worth.</p></section>`;
 }

@@ -110,8 +110,8 @@ function words(el) {
 // 17 Nov 2026: every main page gets its own floating glass orb (pillars use their colour and icon; other pages an emoji).
 // Tap it and it spins once.
 const EXTRA = {
-  home: ['#E0B84F', '✦'], evening: ['#8f7fe0', '🌙'], sabbath: ['#8cc4e8', '🕊️'], journey: ['#E0B84F', '🧭'], audit: ['#7fd1b9', '⚖️'],
-  connect: ['#7db4e0', '💬'], me: ['#b3a4f0', '👤'], coach: ['#E0B84F', '🗂️'], feedback: ['#e39a6a', '✉️'],
+  home: ['#FFFFFF', '✦'], evening: ['#8f7fe0', '🌙'], sabbath: ['#8cc4e8', '🕊️'], journey: ['#FFFFFF', '🧭'], audit: ['#7fd1b9', '⚖️'],
+  connect: ['#7db4e0', '💬'], me: ['#b3a4f0', '👤'], coach: ['#FFFFFF', '🗂️'], feedback: ['#e39a6a', '✉️'],
 };
 function emblem(main) {
   const route = document.body.dataset.route, h = main.querySelector('.page-head') || main.querySelector('.hero');

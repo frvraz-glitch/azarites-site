@@ -148,11 +148,11 @@ function rhythmCard() {
     const x = (i % 7) * 46 + 23, y = Math.floor(i / 7) * 46 + 23, today = k === t, future = k > t;
     const dots = PILLAR_IDS.map((p, j) => { const on = l.includes(p), [dx, dy] = pts[j];
       return `<circle cx="${(x + dx * 11).toFixed(1)}" cy="${(y + dy * 11).toFixed(1)}" r="${on ? 3.4 : 1.6}" fill="${on ? PILLARS[p].color : future ? 'rgba(255,255,255,.07)' : 'rgba(255,255,255,.14)'}"${on ? ' class="rh-on"' : ''}/>`; }).join('');
-    const core = l.length ? `<circle cx="${x}" cy="${y}" r="${2 + l.length * .9}" fill="#E0B84F" opacity="${.35 + l.length * .13}" class="rh-core" style="animation-delay:${(i % 9) * .3}s"/>` : '';
+    const core = l.length ? `<circle cx="${x}" cy="${y}" r="${2 + l.length * .9}" fill="#FFFFFF" opacity="${.35 + l.length * .13}" class="rh-core" style="animation-delay:${(i % 9) * .3}s"/>` : '';
     const mark = k === end ? `<text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11">🎆</text>` : '';
-    return `<g><title>${fmtDate(k)}: ${future ? 'ahead' : l.length ? l.map(p => PILLARS[p].name).join(', ') : 'rest'}</title>${today || (before && k === start) ? `<circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#E0B84F" stroke-opacity=".55" stroke-dasharray="2 3"/>` : ''}${core}${dots}${mark}</g>`;
+    return `<g><title>${fmtDate(k)}: ${future ? 'ahead' : l.length ? l.map(p => PILLARS[p].name).join(', ') : 'rest'}</title>${today || (before && k === start) ? `<circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-dasharray="2 3"/>` : ''}${core}${dots}${mark}</g>`;
   };
-  const lines = lit.map((l, i) => l.length && lit[i + 1]?.length && (i % 7) < 6 ? `<line x1="${(i % 7) * 46 + 23}" y1="${Math.floor(i / 7) * 46 + 23}" x2="${(i % 7) * 46 + 69}" y2="${Math.floor(i / 7) * 46 + 23}" stroke="#E0B84F" stroke-opacity=".18"/>` : '').join('');
+  const lines = lit.map((l, i) => l.length && lit[i + 1]?.length && (i % 7) < 6 ? `<line x1="${(i % 7) * 46 + 23}" y1="${Math.floor(i / 7) * 46 + 23}" x2="${(i % 7) * 46 + 69}" y2="${Math.floor(i / 7) * 46 + 23}" stroke="#FFFFFF" stroke-opacity=".18"/>` : '').join('');
   const head = before ? `Starts tomorrow · ${n} days to New Year's Eve` : faithful ? `${faithful} of ${n} days with a step toward God` : 'Your first star is one step away';
   return `<section class="card rhythm"><div class="row between center"><div><p class="eyebrow">NYE Sprint · ${fmtDate(start, { day: 'numeric', month: 'short' })} to ${fmtDate(end, { day: 'numeric', month: 'short' })}</p>
       <p class="h3">${head}</p></div><div class="sprint-left"><b>${before ? n : left}</b><span>days left</span></div></div>

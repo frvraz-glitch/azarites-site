@@ -12,6 +12,11 @@ rsync -a --delete \
   "$SRC/" "$DEST/"
 cp "$(dirname "$0")/../public/js/az-runtime.js" "$DEST/az-runtime.js"
 cp "$(dirname "$0")/../public/css/app-theme.css" "$DEST/css/az-theme.css"
+# Chrome mono everywhere (Aziel, 2 Dec 2026): gold written straight into the app's CSS and scripts becomes white.
+# Only the azarites.com copy changes; the vault source is untouched.
+find "$DEST/css" "$DEST/js" -type f \( -name '*.css' -o -name '*.js' \) -print0 | xargs -0 sed -i '' -E \
+  -e 's/#[Ee]0[Bb]84[Ff]/#FFFFFF/g' -e 's/#[Ff]2[Cc]14[Ee]/#FFFFFF/g' \
+  -e 's/rgba\( *224, *184, *79/rgba(255, 255, 255/g'
 # Load the runtime before the app, and name it Azarites.
 python3 - "$DEST/index.html" "$DEST/manifest.webmanifest" <<'PY'
 import sys, json

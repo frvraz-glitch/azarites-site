@@ -129,7 +129,7 @@ export const PRODUCTS = [
     kitTag: 'lead: alignment-audit', upsell: 'azarites-app',
   },
   {
-    slug: 'our-god-is-we-are', type: 'free', status: 'live',
+    slug: 'our-god-is-we-are', type: 'free', status: 'draft', // hidden until rebuilt in chrome mono (it uses gold)
     title: 'Our God Is / We Are',
     tagline: 'Who He is, and who you are in Him. Two lock screens and a one-page guide.',
     image: '/assets/free/our-god-is-cover.jpg',

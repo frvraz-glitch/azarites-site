@@ -144,7 +144,7 @@ function spaced(ctx, txt, x, y, sp) { const w = [...txt].reduce((a, c) => a + ct
 function draw(cv, text, label, tpl, size) {
   const [id] = TPL[tpl], [, , W, H] = SIZES[size]; cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d'), R = rnd([...label].reduce((a, c) => a + c.charCodeAt(0), 7) * 97);
-  const dark = id !== 'parchment', ink = dark ? '#F6F1E6' : '#1D1A2E', gold = id === 'parchment' ? '#9A7A22' : id === 'sunrise' ? '#FFF6E0' : '#E0B84F';
+  const dark = id !== 'parchment', ink = dark ? '#F6F1E6' : '#1D1A2E', gold = id === 'parchment' ? '#9A7A22' : id === 'sunrise' ? '#FFF6E0' : '#FFFFFF';
   // background
   let g;
   if (id === 'firmament') { g = ctx.createRadialGradient(W * .5, H * .3, 20, W * .5, H * .5, H * .9); g.addColorStop(0, '#2A2566'); g.addColorStop(.55, '#12133A'); g.addColorStop(1, '#07081A'); }
@@ -154,7 +154,7 @@ function draw(cv, text, label, tpl, size) {
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   if (id === 'firmament') {
     for (let i = 0; i < 220; i++) { const x = R() * W, y = R() * H, r = R() < .06 ? R() * 2.4 + 1.2 : R() * 1.2 + .3; ctx.globalAlpha = R() * .6 + .2; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
-    ctx.globalAlpha = 1; const au = ctx.createRadialGradient(W * .5, H * .62, 10, W * .5, H * .62, W * .75); au.addColorStop(0, 'rgba(224,184,79,.22)'); au.addColorStop(1, 'rgba(224,184,79,0)'); ctx.fillStyle = au; ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = 1; const au = ctx.createRadialGradient(W * .5, H * .62, 10, W * .5, H * .62, W * .75); au.addColorStop(0, 'rgba(255, 255, 255,.22)'); au.addColorStop(1, 'rgba(255, 255, 255,0)'); ctx.fillStyle = au; ctx.fillRect(0, 0, W, H);
   }
   if (id === 'parchment') { for (let i = 0; i < 9000; i++) { ctx.fillStyle = `rgba(90,60,20,${R() * .05})`; ctx.fillRect(R() * W, R() * H, 1.5, 1.5); } const v = ctx.createRadialGradient(W / 2, H / 2, W * .3, W / 2, H / 2, H * .75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(120,80,30,.18)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); }
   if (id === 'sunrise') { const sun = ctx.createRadialGradient(W * .5, H * .86, 10, W * .5, H * .86, W * .9); sun.addColorStop(0, 'rgba(255,240,200,.75)'); sun.addColorStop(.25, 'rgba(255,210,150,.25)'); sun.addColorStop(1, 'rgba(255,200,150,0)'); ctx.fillStyle = sun; ctx.fillRect(0, 0, W, H); }

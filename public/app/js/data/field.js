@@ -8,7 +8,7 @@
 export const STAGES = [
   { id: 'identity', n: 1, name: 'Identity', q: 'Who am I in Christ?', color: '#b3a4f0',
     blurb: 'Your calling starts with who you are, not what you do. Begin here.' },
-  { id: 'vision', n: 2, name: 'Vision', q: 'Where is God leading my life?', color: '#e0b84f',
+  { id: 'vision', n: 2, name: 'Vision', q: 'Where is God leading my life?', color: '#FFFFFF',
     blurb: 'Look at your values, your story and your gifts, then picture the life God may be leading you toward.' },
   { id: 'mission', n: 3, name: 'Mission', q: 'Why am I here, today?', color: '#e39a6a',
     blurb: 'The mission every Christian shares, then your own mission in one sentence.' },
@@ -234,7 +234,7 @@ export const BLUEPRINT = [
 
 export const IKIGAI = [
   { id: 'love', name: 'What you love', hint: 'What brings you joy and life? What would you do even if no one paid you?', color: '#e08a9c' },
-  { id: 'gifts', name: 'What you\'re gifted at', hint: 'Skills, talents and spiritual gifts. What do others see in you?', color: '#e0b84f' },
+  { id: 'gifts', name: 'What you\'re gifted at', hint: 'Skills, talents and spiritual gifts. What do others see in you?', color: '#FFFFFF' },
   { id: 'need', name: 'What the world needs', hint: 'Which needs, people or problems burden your heart?', color: '#7db4e0' },
   { id: 'provide', name: 'What can sustain you', hint: 'Work, study or service that can provide for you and those you care for.', color: '#9ccf9f' },
 ];
