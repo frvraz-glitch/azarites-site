@@ -1604,6 +1604,82 @@ input[type="checkbox"].switch:checked:active::after { transform: translate(16px,
 .gs-restrow .gs-count { font-size: 36px; margin: 0 8px 0 0; text-align: left; }
 @media (prefers-reduced-motion: reduce) { .gs-tick, .gs-in { transition: none; } }
 
+/* December Reset and Shopping list modules (1 Dec 2026) */
+.rs-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; margin: 10px 0 8px; }
+.rs-bar i { display: block; height: 100%; background: var(--amber); border-radius: 99px; }
+.rs-list { list-style: none; padding: 0; margin: 8px 0 0; }
+.rs-list li { display: flex; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+.rs-list li:first-child { border-top: 0; }
+.rs-list .gs-tick { flex: none; }
+.rs-txt { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.rs-txt b { font-weight: 600; }
+.rs-txt span { color: var(--muted); font-size: 13.5px; line-height: 1.4; }
+.rs-list li.on .rs-txt b { color: var(--muted); text-decoration: line-through; }
+.rs-kv { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; }
+.rs-kv li { display: grid; gap: 2px; }
+.rs-kv span { font: 500 10.5px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.rs-kv b { font-weight: 500; line-height: 1.45; }
+.rs-tbl { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+.rs-tbl th { text-align: left; font: 500 10.5px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 6px 10px 6px 0; }
+.rs-tbl td { padding: 9px 10px 9px 0; border-top: 1px solid var(--line); vertical-align: top; line-height: 1.4; }
+.rs-tbl td:first-child { white-space: nowrap; color: var(--soft); }
+.rs-tbl tr.on td { color: var(--amber); }
+.rs-week { min-width: 560px; }
+.rs-fold { margin: 0 0 12px; border-radius: 14px; background: rgba(255,255,255,.03); padding: 2px 14px; }
+.rs-fold summary { cursor: pointer; padding: 12px 0; font-weight: 500; color: var(--soft); }
+.rs-fold[open] { padding-bottom: 10px; }
+.rs-sub { margin: 10px 0 0; font-weight: 600; }
+.rs-plain { margin: 6px 0 8px; padding-left: 20px; display: grid; gap: 8px; line-height: 1.5; font-size: 14.5px; }
+.rs-phases, .rs-juices { margin: 8px 0 0; padding-left: 22px; display: grid; gap: 12px; }
+.rs-phases p, .rs-juices p { margin: 0 0 2px; }
+.rs-phases li.on b { color: var(--amber); }
+[data-rs-add] { margin-top: 10px; }
+[data-rs-add] input { flex: 1; min-width: 0; }
+
+/* Today's five practices, arranged for a phone (1 Dec 2026): tick on the left, the words beside it, the parts in one
+   swipeable row, the goal link tucked into the corner, and the fruit picker across the full width. */
+.rp-five { display: grid; gap: 10px; }
+.rp-five .rp { position: relative; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 12px; padding: 12px 12px 12px 10px; border-radius: 16px; margin: 0; }
+.rp-five .rp-tick { margin-top: 2px; grid-row: 1; }
+.rp-five .rp-t { min-width: 0; display: block; }
+.rp-five .rp-p { display: block; padding-right: 54px; }
+.rp-five .rp-t b { display: block; margin: 1px 0 2px; }
+.rp-five .rp-t small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; }
+.rp-five .rp-parts { flex-wrap: nowrap; overflow-x: auto; margin: 8px -12px 0 0; padding-right: 12px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.rp-five .rp-parts::-webkit-scrollbar { display: none; }
+.rp-five .rp-parts i { flex: none; white-space: nowrap; }
+.rp-five .rp-link { position: absolute; top: 9px; right: 9px; padding: 3px 7px; font-size: 11px; min-height: 28px; }
+.rp-five .rp-fruit { font-size: 14px; }
+.rp-five .rp-pick { grid-column: 1 / -1; margin-top: 6px; } .rp-five .rp-pick select { width: 100%; }
+.rp-five .rp-when { margin-top: 6px; }
+.rites-card .rp-tools { gap: 8px; } .rites-card .rp-tools .chip { flex: 1 1 140px; text-align: center; }
+
+/* 2 Dec 2026: Word and prayer, one exercise in four parts (Read · Praise, Reflect · Repent, Respond · Ask, Rest · Yield). */
+.wp { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.wp-steps { list-style: none; margin: 10px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.wp-steps li { display: grid; justify-items: center; gap: 1px; padding: 8px 2px; border-radius: 12px; border: 1px solid var(--line2); color: var(--muted); text-align: center; min-width: 0; }
+.wp-steps b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 600 11px var(--mono); border: 1px solid var(--line2); }
+.wp-steps span { font: 600 13px var(--body); color: var(--soft); }
+.wp-steps i { font: italic 400 12px var(--serif); }
+.wp-steps li.on { border-color: var(--amber); color: var(--amber); }
+.wp-steps li.on b { border-color: var(--amber); }
+.wp-steps li.on span { color: var(--text); }
+.wp-steps li.ok b { background: var(--amber); border-color: var(--amber); color: var(--bg); }
+.wp .pray-prompt { font-size: 19px; }
+.wp input, .wp textarea { width: 100%; margin: 8px 0; font-size: 16px; }
+.wp-lab { display: block; margin: 12px 0 0; font: 600 15px var(--body); color: var(--soft); }
+.wp-focus { margin: 8px 0; padding: 8px 12px; border-left: 2px solid var(--amber); color: var(--soft); }
+.wp-rest { margin: 10px 0; }
+.wp-rest .btn, .wp .btn.primary, .wp .link { min-height: 40px; }
+.wp-kept { color: var(--amber); margin: 4px 0; }
+.wp .amen { font-family: var(--serif); font-style: italic; color: var(--amber); margin: 8px 0 4px; }
+@media (prefers-reduced-motion: reduce) { .wp .pray-prompt { animation: none; } }
+
+/* Gift of the Spirit: do it here (2 Dec 2026) */
+.gift-do { margin: 12px 0; padding: 12px; border-radius: 14px; border: 1px solid var(--line2); background: rgba(255,255,255,.03); }
+.gift-do .eyebrow { margin: 0 0 4px; } .gift-do .field { margin: 8px 0; } .gift-do .field > span { font-size: 14px; }
+.gift-do input, .gift-do select, .gift-do textarea { width: 100%; box-sizing: border-box; font-size: 16px; } .gift-do select + input { margin-top: 6px; }
+
 /* ---------- Welcome: the five RITES as a temple (2 Dec 2026) ----------
    Chrome mono: dim silver columns; the chosen RITE lights in polished chrome with a slow sheen.
    Each RITE's app colour shows only as a hairline at its base. Built on Christ (1 Corinthians 3:11). */

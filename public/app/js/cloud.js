@@ -5,10 +5,10 @@
 // Outside claude.ai (a PWA install, a local server) there is no claude.use and the app stays on the device.
 import { state, onChange, replaceState, defaults } from './store.js';
 
-const SECTIONS = ['profile', 'faith', 'fitness', 'family', 'field', 'frame', 'reviews', 'checks', 'ai', 'audits', 'temple', 'growth', 'journey', 'modules', 'prefs'];
+const SECTIONS = ['profile', 'faith', 'fitness', 'family', 'field', 'frame', 'reviews', 'checks', 'ai', 'audits', 'temple', 'growth', 'journey', 'modules', 'prefs', 'reset'];
 // 30 Nov 2026: 'modules' and 'prefs' were missing, so every sync rebuilt the state without them and the module
 // switches (and the sound setting) snapped back off. They now sync like every other section.
-const LATE = ['modules', 'prefs'];
+const LATE = ['modules', 'prefs', 'reset']; // 'reset' (December Reset ticks) added 1 Dec 2026 for the same reason
 const PRE_SYNC_KEY = 'azr.coaching.v1.pre-sync';
 
 export const cloud = { mode: 'local', error: '', lastSync: null };
@@ -24,6 +24,12 @@ let applying = false;        // true while remote data is being applied (no uplo
 let readOnly = false;
 const sent = new Map();      // doc id → JSON last written or received
 let ready = null;
+
+// One spelling for a document whatever order its keys come back in (2 Dec 2026). The cloud returns a saved document
+// with its keys in its own order, so the plain text of what was sent and what came back differed, and every save was
+// taken for a change from another device: the whole screen was redrawn about a second after each tap or pause in
+// typing. Comparing in this form means the app's own saves are recognised and ignored.
+const canon = v => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map(y => [y, x[y]])) : x);
 
 // ---------- state ⇄ documents ----------
 function toDocs(st) {
@@ -57,10 +63,10 @@ async function flush() {
   try {
     const docs = toDocs(state);
     for (const [id, body] of Object.entries(docs)) {
-      const json = JSON.stringify(body);
-      if (sent.get(id) === json) continue;
+      const json = JSON.stringify(body), key = canon(JSON.parse(json));
+      if (sent.get(id) === key) continue;
       await writeWithRetry(() => col.doc(id).set(JSON.parse(json)));
-      sent.set(id, json);
+      sent.set(id, key);
     }
     // Months that no longer exist (after "Start over") are removed.
     for (const id of [...sent.keys()]) {
@@ -92,13 +98,18 @@ async function writeWithRetry(fn) {
 }
 
 // ---------- apply what the cloud holds ----------
+let waiting = false;
 function applyRemote(docsById, rerender) {
   const remote = fromDocs(docsById);
   // A section the cloud has never held keeps this device's copy (it uploads on the next save).
   for (const k of LATE) if (!(k in docsById) && state[k] !== undefined) remote[k] = JSON.parse(JSON.stringify(state[k]));
-  if (JSON.stringify(remote) === JSON.stringify(state)) return;
+  if (canon(JSON.parse(JSON.stringify(remote))) === canon(JSON.parse(JSON.stringify(state)))) return;
   applying = true;
   try { replaceState(remote); } finally { applying = false; }
+  // A real change from another device: redraw, but never under someone's fingers. If they are typing, wait until
+  // they leave the field.
+  const a = document.activeElement;
+  if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox' && a.type !== 'range') { if (!waiting) { waiting = true; addEventListener('focusout', () => { waiting = false; setTimeout(() => rerender?.(), 50); }, { once: true }); } return; }
   rerender?.();
 }
 
@@ -118,7 +129,7 @@ export function startCloud(rerender) {
       const snap = await col.get();
       clearTimeout(giveUp);
       const docs = {};
-      snap.docs.forEach(d => { if (d.exists) { docs[d.id] = d.data(); sent.set(d.id, JSON.stringify(d.data())); } });
+      snap.docs.forEach(d => { if (d.exists) { docs[d.id] = d.data(); sent.set(d.id, canon(d.data())); } });
       if (snap.empty) {
         // First time in the cloud: upload what this device has (if anything) and carry on.
         set({ mode: 'cloud', lastSync: new Date() });
@@ -135,7 +146,7 @@ export function startCloud(rerender) {
         let changed = false; const all = {};
         s.docs.forEach(d => {
           if (!d.exists) return;
-          const body = d.data(), json = JSON.stringify(body);
+          const body = d.data(), json = canon(body);
           all[d.id] = body;
           if (sent.get(d.id) !== json) { changed = true; sent.set(d.id, json); }
         });

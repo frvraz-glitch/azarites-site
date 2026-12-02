@@ -34,7 +34,7 @@ const RULES = {
 async function generate(kind, src) {
   const sample = await getSampler();
   if (!sample) throw { text: 'This works when the app is opened from its claude.ai link.' };
-  const prompt = `You help a Christian in the AZR Coach app. ${RULES[kind]}
+  const prompt = `You help a Christian in the Azarites app. ${RULES[kind]}
 Style: bold, passionate, heartfelt and expressive, in the spirit of The Passion Translation, but in your own words (do not quote TPT). Vivid, worshipful language that stirs faith. No exclamation marks. Capitalise pronouns for God (He, Him, His, You, Your). Stay faithful to what the passage actually says in its context; never turn a promise made to one person or nation into a personal guarantee. No prosperity or word-faith language. Reply with only the ${kind}, no heading, no quotation marks, no reference.
 
 ${src.kind === 'verse' ? 'Passage' : src.kind === 'prayer' ? 'A prayer to turn into a declaration' : 'A declaration to turn into a prayer'}${src.ref ? ` (${src.ref})` : ''}:

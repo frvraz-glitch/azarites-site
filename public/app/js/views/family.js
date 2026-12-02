@@ -89,7 +89,7 @@ export function render() {
 }
 
 const wallHTML = () => `    <section class="card wall-card"><p class="eyebrow">Community prayer wall 🙏</p><p class="h3">Carry one another's burdens</p>
-      <p class="muted small">Share a need with the AZR Coach community, and pray for theirs. ${'“Bear one another\'s burdens, and so fulfil the law of Christ” (Galatians 6:2).'}</p>
+      <p class="muted small">Share a need with the Azarites community, and pray for theirs. ${'“Bear one another\'s burdens, and so fulfil the law of Christ” (Galatians 6:2).'}</p>
       ${wallReady() ? `<form class="pr-add" data-wall-form><label class="sr" for="wall-in">A prayer request</label><input id="wall-in" maxlength="160" placeholder="What can the brothers pray for?">
         <label class="wall-anon"><input type="checkbox" name="anon"> Share without my name</label><button class="btn primary wide">Share on the wall</button></form>
         <div data-wall-list><p class="muted small">Loading the wall…</p></div>

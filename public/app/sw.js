@@ -1,5 +1,5 @@
 // AZR Coach service worker: the app works offline; the Bible and fonts are cached on first use.
-const VERSION = 'azr-coach-v1.15.21';
+const VERSION = 'azr-coach-v1.21.2';
 const SHELL = [
   "./",
   "index.html",
@@ -55,6 +55,7 @@ const SHELL = [
   "js/views/firstweek.js",
   "js/views/rites30.js",
   "js/views/profess.js",
+  "js/views/reset.js",
   "js/data/profess.js",
   "js/data/rites30.js",
   "js/views/fitness.js",

@@ -14,18 +14,20 @@ export const MODULES = [
   ['home.rhythm', 'home', '✨', '28-day rhythm', 'The last 28 days drawn as stars.', 'Lamentations 3:22–23: a record of grace, not a streak.'],
   ['home.evening', 'home', '🌙', 'Evening review', 'Three questions to close the day with God.', 'Psalm 139:23–24; an evening examen in the Christian tradition.'],
 
-  ['faith.lectio', 'faith', '🕯️', 'Slow reading (Lectio)', 'Read, reflect, respond and rest with one passage.', 'Psalm 1:2; Lectio Divina, an old practice of the church.'],
+  ['faith.lectio', 'faith', '🕯️', 'Slow reading (Lectio)', 'Now part of the core Word and prayer exercise on Faith → Today: Read, Reflect, Respond, Rest. Always on.', 'Psalm 1:2; Lectio Divina, an old practice of the church.'],
   ['faith.plans', 'faith', '🗺️', 'Reading plans', 'Choose a reading plan for your season.', 'Acts 17:11.'],
   ['faith.prayerlist', 'faith', '🙏', 'Prayer list', 'Names and needs you bring to God, with answered dates.', 'Philippians 4:6–7.'],
   ['faith.journal', 'faith', '✍️', 'Journal', 'Thankful, praying, learning.', 'Gratitude journaling is associated with small gains in wellbeing (meta-analysis, Davis et al. 2016).'],
   ['faith.cards', 'faith', '🖼️', 'Verse cards', 'Design a card from any verse and save it as an image.', 'Deuteronomy 6:6–9.'],
-  ['faith.gift', 'faith', '🕊️', 'Gift of the Spirit', 'One fruit of the Spirit to walk in today.', 'Galatians 5:22–25.'],
+  ['faith.gift', 'faith', '🕊️', 'Gift of the Spirit', 'One gift of the Spirit to practise today, with a place to do it.', 'Romans 12:6–8; 1 Corinthians 12:4–11.'],
   ['faith.write', 'faith', '✍️', 'Write the Word', 'Hand-copy a book of the Bible and tick each chapter when it is written.', 'Deuteronomy 17:18–19.'],
   ['faith.sabbath', 'faith', '⏳', 'Sabbath and focus', 'Set up your phone for rest, and a phone-down timer.', 'Mark 2:27.'],
 
   ['fitness.programme', 'fitness', '📅', 'Programme weeks', 'A gentle four-week walk or six-week run/walk build.', 'Progressive, gradual increases are recommended for new exercisers (ACSM guidelines).'],
   ['fitness.plans', 'fitness', '🏋️', 'Strength and gym plans', 'Home strength circuits and gym supersets, guided one move at a time.', 'Muscle-strengthening 2+ days a week (WHO 2020 guidelines).'],
   ['fitness.rest', 'fitness', '🌙', 'Rest and breath prayer', 'Paced breathing with a short prayer, and sleep habits.', 'Slow breathing is associated with lower stress (systematic review, Zaccaro et al. 2018).'],
+  ['fitness.reset', 'fitness', '🌅', 'December Reset', 'A 40-day reset: six daily anchors, a weekly rhythm, raw food and juice.', 'Exercise is linked with fewer depressive symptoms (network meta-analysis of trials, Noetel et al. 2024). 1 Corinthians 6:19–20.'],
+  ['fitness.shop', 'fitness', '🛒', 'Shopping list', 'A tick-off whole-food shopping list for the week, with room for your own items.', 'A Mediterranean-style diet improved mood in a 12-week trial (SMILES, Jacka et al. 2017). General guidance only.'],
   ['fitness.fuel', 'fitness', '🥗', 'Fuel', 'A water vessel, a three-question fuel check and a Psalm for your soul.', 'General guidance only; see a dietitian for anything specific.'],
 
   ['frame.transform', 'frame', '🔁', 'Transform', 'Bring a thought, expose the lie, declare the truth.', '2 Corinthians 10:5; cognitive restructuring has strong evidence (CBT meta-analyses, Hofmann et al. 2012).'],
@@ -44,8 +46,9 @@ export const MODULES = [
 
 export const META = Object.fromEntries(MODULES.map(([id, pillar, emoji, title, line, why]) => [id, { id, pillar, emoji, title, line, why }]));
 const bag = () => (state.modules ||= { on: {} });
+// 2 Dec 2026 (Aziel): Lectio is joined with prayer into one core exercise, so it has no switch.
 // 30 Nov 2026 (Aziel): Transform / Metanoia is part of the core for everyone, so it is always on and has no switch.
-export const CORE = new Set(['frame.transform']);
+export const CORE = new Set(['frame.transform', 'faith.lectio']);
 export const isOn = id => CORE.has(id) || !!bag().on[id];
 export function setOn(id, on) { if (CORE.has(id)) return; const b = bag(); if (on) b.on[id] = new Date().toISOString().slice(0, 10); else delete b.on[id]; b.at = Date.now(); b.from = 'client'; save(); pushMyModules(); }
 export const gate = (id, html) => isOn(id) ? html : '';

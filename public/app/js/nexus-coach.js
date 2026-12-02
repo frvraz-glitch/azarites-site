@@ -71,7 +71,7 @@ function eco() {
     { ic: '🎬', t: 'Azarites Studio', s: 'Content pipeline, team, vision, finance', url: STUDIO_URL, g: 'Owner' },
     { ic: '🗂️', t: 'CEO Desk (vault)', s: 'Your one page of decisions', url: vaultLink('1 Command Centre/CEO Desk'), g: 'Owner' },
     { ic: '🧑‍🏫', t: 'Coaching OS (vault)', s: 'Client files and programmes', url: vaultLink('6 Build/Coaching'), g: 'Owner' },
-    { ic: '🤝', t: 'Ask Chiz for a client summary', s: 'Claude: coaching operations', prompt: 'Chiz, summarise this week across my AZR Coach clients (messages, audits, feedback) and draft one reply per client for my review.', g: 'Owner' },
+    { ic: '🤝', t: 'Ask Chiz for a client summary', s: 'Claude: coaching operations', prompt: 'Chiz, summarise this week across my Azarites clients (messages, audits, feedback) and draft one reply per client for my review.', g: 'Owner' },
   );
   return out;
 }

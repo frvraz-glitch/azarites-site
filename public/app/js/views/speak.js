@@ -117,7 +117,7 @@ async function topUp(k) {
   try {
     const sample = await getSampler(); if (!sample) return;
     const refs = sources(need, s[k].map(c => c.ref)), texts = await Promise.all(refs.map(r => verseText(r)));
-    const prompt = `You help a Christian in the AZR Coach app. ${ASK[k]}
+    const prompt = `You help a Christian in the Azarites app. ${ASK[k]}
 Style: short and punchy, bold, passionate and heartfelt, in the spirit of The Passion Translation, but in your own words (do not quote TPT or any Bible translation). Strong verbs, vivid pictures, intimate address; every word earns its place. Worshipful language that points to Christ, not to the person speaking. No exclamation marks. Capitalise pronouns for God (He, Him, His, You, Your). Use the name YHWH only when that passage is from the Old Testament and names the LORD; otherwise say Father, Jesus or Lord as the passage does. Stay faithful to what each passage actually says in its context; never turn a promise made to one person or nation into a personal guarantee; never promise success, health or wealth. No prosperity or word-faith language: speaking these earns nothing, it agrees with what God has already said.
 Reply with exactly ${refs.length} ${KIND[k][0]}s in the same order as the passages, separated by a line containing only ---. No headings, numbers, quotation marks or references.
 

@@ -148,7 +148,7 @@ function mindFlow(t, ref, truth, m, set) {
 }
 
 // ---------- Transform: bring the lie, receive the Truth, declare it ----------
-const T_RULES = `You help a Christian in the AZR Coach app bring a thought, worry, fear, doubt, temptation, lie or sense of spiritual attack to the Truth of God's Word.
+const T_RULES = `You help a Christian in the Azarites app bring a thought, worry, fear, doubt, temptation, lie or sense of spiritual attack to the Truth of God's Word.
 Answer in exactly these five parts, each starting with its heading on its own line:
 ## The lie
 One sentence naming the lie or distortion underneath what they wrote. Gentle, no shame.
@@ -207,8 +207,8 @@ function transform(kindId) {
     <section class="card tf-card"><p class="eyebrow">Transform ⚔️</p><p class="tf-title">Bring it to the Truth</p>
       <p class="tf-sub">Bring the thought. Expose the lie. Declare the truth.</p>
       <div class="tf-anchor">
-        <blockquote><span class="tf-n">1 · Take it captive</span>“We demolish arguments and every pretension that sets itself up against the knowledge of God, and we take captive every thought to make it obedient to Christ.”<cite>${refLink('2 Corinthians 10:5')} (NIV)</cite></blockquote>
-        <blockquote><span class="tf-n">2 · Be renewed</span>“Do not conform to the pattern of this world, but be transformed by the renewing of your mind.”<cite>${refLink('Romans 12:2')} (NIV)</cite></blockquote>
+        <blockquote><span class="tf-n">1 · Take it captive</span>“We demolish arguments and every presumption set up against the knowledge of God; and we take captive every thought to make it obedient to Christ.”<cite>${refLink('2 Corinthians 10:5')}</cite></blockquote>
+        <blockquote><span class="tf-n">2 · Be renewed</span>“Do not be conformed to this world, but be transformed by the renewing of your mind.”<cite>${refLink('Romans 12:2')}</cite></blockquote>
       </div>
       <div class="tf-flow" aria-hidden="true"><span>✍️ Name it</span><i></i><span>📖 Truth</span><i></i><span>🗣 Declare</span></div>
       <form data-transform class="tf-form"><label class="tf-q" for="t-in">What are you carrying right now?</label>
@@ -242,7 +242,7 @@ const SWAP_Q = [
   'Will this matter in a year?',
   'What does God say about me in this?',
 ];
-const SW_RULES = `You help a Christian man in the AZR Coach app with the "What is true?" step of a thought record (CBT-style, rooted in Scripture). He may be struggling and find it hard to see past the thought, so do the noticing for him, gently.
+const SW_RULES = `You help a Christian man in the Azarites app with the "What is true?" step of a thought record (CBT-style, rooted in Scripture). He may be struggling and find it hard to see past the thought, so do the noticing for him, gently.
 Reply in exactly this format, nothing else:
 Trap: <the one thinking trap most present, named plainly, e.g. All-or-nothing thinking, Catastrophising, Mind reading, Fortune telling, Labelling, Should statements, Discounting the positive, Emotional reasoning, Personalising> - <one short line on how it shows up here>
 Alt: <a balanced, believable alternative thought in first person, one sentence>
@@ -330,7 +330,7 @@ export function mount(root) {
     e.preventDefault();
     const input = root.querySelector('#t-in').value.trim(); if (!input) { toast('Write what you are carrying first.'); return; }
     const out = root.querySelector('[data-t-out]'), sample = await getSampler();
-    if (!sample) { out.innerHTML = '<section class="card"><p class="small">The AI part works when AZR Coach is opened from its claude.ai link. Pick what it is above for a ready answer from Scripture.</p></section>'; return; }
+    if (!sample) { out.innerHTML = '<section class="card"><p class="small">The AI part works when you are signed in to the Azarites app. Pick what it is above for a ready answer from Scripture.</p></section>'; return; }
     out.innerHTML = '<section class="card truth-out"><p class="eyebrow">The Truth</p><div data-t-stream><p class="muted">Bringing it to the Word…</p></div></section>';
     const box = out.querySelector('[data-t-stream]');
     try {

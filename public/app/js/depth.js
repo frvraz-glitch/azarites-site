@@ -37,7 +37,7 @@ function autoGrow(root) { root.querySelectorAll?.('textarea').forEach(ta => { if
 document.addEventListener('input', e => { if (e.target?.tagName === 'TEXTAREA') grow(e.target); });
 // 22 Nov 2026: in step-by-step flows (guided prayer, Lectio, Set your mind), Enter goes to the next step;
 // Shift+Enter still starts a new line.
-const NEXT_SEL = '[data-pray-next], [data-lectio-next], [data-mf-next]';
+const NEXT_SEL = '[data-pray-next], [data-wp-next], [data-lectio-next], [data-mf-next]';
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || e.shiftKey || e.isComposing || e.target?.tagName !== 'TEXTAREA') return;
   const box = e.target.closest('section, .card, .sheet'); const btn = box?.querySelector(NEXT_SEL);

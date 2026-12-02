@@ -34,11 +34,11 @@ export function render(params) {
   const pg = onlyOn(PAGES_ALL), pr = onlyOn(PRAYS_ALL);
   const sec = grp === 'pages' && pg.length > 1 ? chips(pg, sub) : grp === 'prayer' && pr.length > 1 ? chips(pr, sub) : '';
   return head('Faith', 'Presence, Pages, Prayer.') + tabs(SUBS(), grp === 'presence' ? 'today' : grp) + sec + body
-    + (sub === 'today' ? moduleShelf('faith', [['faith.lectio', '#/faith'], ['faith.plans', '#/faith/plans'], ['faith.prayerlist', '#/faith/prayer'], ['faith.journal', '#/faith/journal'], ['faith.cards', '#/faith/cards'], ['faith.gift', '#/faith'], ['faith.sabbath', '#/sabbath']]) : '');
+    + (sub === 'today' ? moduleShelf('faith', [['faith.plans', '#/faith/plans'], ['faith.prayerlist', '#/faith/prayer'], ['faith.journal', '#/faith/journal'], ['faith.cards', '#/faith/cards'], ['faith.gift', '#/faith'], ['faith.sabbath', '#/sabbath']]) : '');
 }
 
 // ---------- The three practices ----------
-const tick = k => { const on = practiceDone(k); return `<button class="btn small ${on ? 'ghost' : ''}" data-pr-tick="${k}" aria-pressed="${on}">${on ? '✓ Done' : 'Mark done'}</button>`; };
+const tick = (k, a = '✓ Done', b = 'Mark done') => { const on = practiceDone(k); return `<button class="btn small ${on ? 'ghost' : ''}" data-pr-tick="${k}" aria-pressed="${on}">${on ? a : b}</button>`; };
 function practicesCard() {
   const n = PRACTICES.filter(([k]) => practiceDone(k)).length;
   return `<section class="card practices ${n === 3 ? 'kept' : ''}">
@@ -84,12 +84,42 @@ const GIFTS = [
   ['🔤', 'Interpretation', 'Ask God what He is saying through something you heard today, and write it down.', '1 Corinthians 14:13'],
 ];
 const giftIndex = () => { const p = day().giftPick; return Number.isInteger(p) ? p : ((Math.floor(Date.parse(todayKey()) / 864e5) % GIFTS.length) + GIFTS.length) % GIFTS.length; };
+// 2 Dec 2026 (Aziel): the day's practice can be done here, not only ticked. Each gift's panel follows its own act.
+// Fields: 'who' (a person: logged as an act of love in Family when Done), 'line' (one line), 'draft' (words to write
+// first; the app never sends them). Everything is optional and stays on the day's own record (day().gift).
+const GIFT_DO = [
+  [['who', 'Who did you serve?'], ['line', 'What you did']],
+  [['who', 'Who did you tell?'], ['draft', 'The truth, in a sentence or two']],
+  [['who', 'Who is it for?'], ['draft', 'Write the message here first']],
+  [['who', 'Who did you give to?'], ['line', 'What you gave']],
+  [['line', 'The one thing you led'], ['line', 'Who it helped']],
+  [['who', 'Who did you sit with?'], ['line', 'What you did']],
+  [['line', 'The decision'], ['line', 'What you did about it']],
+  [['line', 'The passage'], ['draft', 'What it reveals about God']],
+  [['draft', 'The one thing you are asking God for']],
+  [['who', 'Who did you offer to pray for?'], ['line', 'What happened']],
+  [['draft', 'The situation you are bringing to God']],
+  [['who', 'Who is it for?'], ['draft', 'The word, and the Scripture you tested it by']],
+  [['line', 'The decision'], ['draft', 'What the Word says about it']],
+  [['line', 'When you prayed']],
+  [['draft', 'What you heard, and what you sense God is saying']],
+];
+const giftBag = i => { const d = day(); if (!d.gift || d.gift.i !== i) d.gift = { i, v: {} }; return d.gift; };
+function giftPanel(i) {
+  const g = giftBag(i), people = state.family.people || [];
+  return `<div class="gift-do"><p class="eyebrow">Do it here</p>${GIFT_DO[i].map(([kind, label], k) => kind === 'who'
+    ? `<label class="field"><span>${label}</span>${people.length ? `<select data-gift-f="${k}" data-gift-who><option value="">Choose, or write a name below</option>${people.map(x => `<option value="${esc(x.id)}" ${g.v[k] === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>` : ''}
+        <input data-gift-f="${k}n" maxlength="60" placeholder="${people.length ? 'Or a name' : 'A name'}" value="${esc(g.v[k + 'n'] || '')}"></label>`
+    : `<label class="field"><span>${label}</span>${kind === 'draft' ? `<textarea rows="2" data-gift-f="${k}" maxlength="600" placeholder="Optional">${esc(g.v[k] || '')}</textarea>` : `<input data-gift-f="${k}" maxlength="140" placeholder="Optional" value="${esc(g.v[k] || '')}">`}</label>`).join('')}
+    ${GIFT_DO[i].some(f => f[0] === 'draft') ? '<button type="button" class="link small" data-gift-copy>Copy what I wrote</button>' : ''}</div>`;
+}
 function giftCard() {
   const i = giftIndex(), [e, n, act, ref] = GIFTS[i], done = !!day().giftDone;
   return `<section class="card gift-card ${done ? 'is-done' : ''}"><p class="eyebrow">Gift of the Spirit · today</p>
     <div class="gift-head"><span class="gift-e" aria-hidden="true">${e}</span><label class="grow"><span class="sr">Choose a gift</span><select data-gift-pick>${GIFTS.map(([g, nm], k) => `<option value="${k}" ${k === i ? 'selected' : ''}>${g} ${nm}</option>`).join('')}</select></label></div>
     <p class="gift-act">${esc(act)}</p><p class="small">${refLink(ref)}</p>
-    <button class="btn ${done ? '' : 'primary'} wide" data-gift-done>${done ? '✓ Stepped into it today (undo)' : 'I did it'}</button>
+    ${done ? '' : giftPanel(i)}
+    <button class="btn ${done ? '' : 'primary'} wide" data-gift-done>${done ? '✓ Stepped into it today (undo)' : 'Done'}</button>
     <p class="muted small">“To each is given the manifestation of the Spirit for the common good” (${refLink('1 Corinthians 12:7')}). Pick the one you want or need to grow in today.</p></section>`;
 }
 
@@ -101,26 +131,24 @@ function today() {
   const open = (state.faith.prayers || []).filter(x => !x.answered).length;
   return `${howTo('How to spend time with God', [
       'Find a quiet place. Start with Presence: a few still minutes with Him.',
-      'Pages: read today\'s passage slowly, twice if you can. Notice one thing it shows you about God, and about you.',
-      'Prayer: talk with Him, using the simple guide.',
+      'Word and prayer: read today\'s passage slowly, then pray it in four short parts: Read, Reflect, Respond, Rest. Every note is optional.',
       'Ten minutes is a great start. One practice is enough on a hard day.',
     ])}
     ${practicesCard()}
     ${professCard()}
     ${presenceCard()}
-    <section class="card reading practice ${done ? 'is-done' : ''}" id="pr-pages">
-      <div class="row between center"><p class="eyebrow">2 · Pages</p><button class="btn small ${done ? 'ghost' : ''}" data-faith-done aria-pressed="${done}">${done ? '✓ Done' : 'Mark done'}</button></div>
+    <section class="card reading practice wp-card ${done ? 'is-done' : ''}" id="pr-pages">
+      <div class="row between center"><p class="eyebrow">2 · Word and prayer</p><button class="btn small ${done ? 'ghost' : ''}" data-faith-done aria-pressed="${done}">${done ? '✓ Pages done' : 'Mark Pages done'}</button></div>
       <div class="row between"><p class="muted small">${esc(p.plan.title)} · Day ${p.idx + 1} of ${p.plan.days.length}</p>${gate('faith.plans', '<a class="small" href="#/faith/plans">Change plan</a>')}</div>
       ${planMap(p.id)}
       <p class="h2">${refLink(ref)}</p>
       <p>${esc(shows)}</p>
-      <div class="passage" data-passage="${esc(ref)}"><p class="muted small">Loading the passage…</p></div>
+      ${wpOpen(p) === 0 ? `<div class="passage" data-passage="${esc(ref)}"><p class="muted small">Loading the passage…</p></div>
       <div class="row gap wrap">${speakBtn('[data-passage]')}</div>
-      <p class="truth"><span class="eyebrow">Speak this truth</span>${esc(truth)}</p>
+      <p class="truth"><span class="eyebrow">Speak this truth</span>${esc(truth)}</p>` : ''}
       ${p.finished ? `<p class="muted small">You've finished this plan. Pick another in <a href="#/faith/plans">Plans</a>.</p>` : ''}
+      ${wpCard(p, f)}
     </section>
-${gate('faith.lectio', lectioCard(p))}
-${prayCard(f)}
     ${gate('faith.prayerlist', `<a class="card ev-card" href="#/faith/prayer"><p class="eyebrow">Prayer list</p><p class="h3">${open ? `${open} you're bringing to God` : 'Who or what are you bringing to God?'}</p><p class="muted small">Add a name or a need, and tick it when He answers.</p></a>`)}
 ${gate('faith.gift', giftCard())}
 ${weekCard()}`;
@@ -139,32 +167,49 @@ function planMap(id, full = false) {
     ${gap ? `<p class="small pm-note">Pick up where you left off: Day ${cur.idx + 1}. His mercies are new this morning.</p>` : ''}`;
 }
 
-// ---------- Lectio Divina (14 Nov 2026) ----------
-// An old way of praying Scripture: read, reflect, respond, rest. Optional, beside the normal reading.
-// Anchors: Psalm 1:2; Joshua 1:8 [for Sefiel's check]. Rest is resting in God with His Word, never emptying the mind.
-const LECTIO = [
-  ['Read', 'lectio', 'Read the passage above slowly, twice. Aloud if you can. Let the words land before you move on.'],
-  ['Reflect', 'meditatio', 'Which word or phrase stays with you? Stay with it. Turn it over. What does it show you about God?'],
-  ['Respond', 'oratio', 'Talk to God about it: thanks, confession, a request, whatever it stirs. Your prayer is saved to your journal.'],
-  ['Rest', 'contemplatio', 'Be still before Him. Not emptying your mind, but resting in God with His Word. Nothing to say or do.'],
+// ---------- Word and prayer (2 Dec 2026) ----------
+// One exercise, four parts, for today's passage: Read · Praise, Reflect · Repent, Respond · Ask, Rest · Yield.
+// It joins the old Lectio Divina flow and the P·R·A·Y stepper. State: day().wp = { i, notes: {p,r,a,y}, word, rested, jid }.
+// Anchors: Psalm 1:2, 1 John 1:9, Luke 22:42, Psalm 46:10 [for Sefiel's check]. Rest is resting in God with His Word, never emptying the mind.
+const WP = [
+  ['Read', 'Praise', 'p', 'Read it slowly, twice if you can, aloud if you can. What do you see of God here? Thank Him for it.', 'A line of thanks, if you like'],
+  ['Reflect', 'Repent', 'r', 'Where does it show you have gone your own way? Turn back, and receive His forgiveness.', 'A line, if it helps'],
+  ['Respond', 'Ask', 'a', 'Pray it back to Him in your own words: for others first, then for yourself.', 'Pray it in your own words. A line if it helps.'],
+  ['Rest', 'Yield', 'y', '“Not my will, but Yours.” Be still before Him. Not emptying your mind, but resting in God with His Word. Nothing to say or do.', 'What you are giving Him, if you like'],
 ];
-function lectioCard(p) {
-  const L = day().lectio;
-  if (!L) return `<section class="card lectio-intro"><div class="row between center"><div><p class="eyebrow">Go slower today?</p><p class="h3">Pray this passage · <em class="serif-em">Lectio Divina</em></p></div><button class="btn small" data-lectio-start>Begin</button></div>
-      <p class="muted small">An old way of praying Scripture, practised in the church since at least the Rule of Saint Benedict (500s) and set out in four movements by Guigo II (1100s). "His delight is in the law of the LORD, and in His law he meditates day and night." ${refLink('Psalm 1:2')}</p></section>`;
-  const i = Math.min(L.i, 4);
-  const dots = LECTIO.map((x, n) => `<span class="pd ${n < i ? 'ok' : ''} ${n === i ? 'on' : ''}">${n + 1}</span>`).join('');
-  if (i >= 4) return `<section class="card lectio is-done"><div class="row between"><p class="eyebrow">Lectio Divina · ${esc(p.reading[0])}</p><div class="pdots">${dots}</div></div>
-      <p class="h2 amen">Amen.</p>${L.word ? `<p class="lectio-word">“${esc(L.word)}”</p>` : ''}<p class="muted small">Carry that word into the day. ${L.prayer ? 'Your prayer is in your <a href="#/faith/journal">journal</a>.' : ''}</p>
-      <button class="link small" data-lectio-again>Pray through again</button></section>`;
-  const [name, latin, prompt] = LECTIO[i];
-  return `<section class="card lectio"><div class="row between"><p class="eyebrow">Lectio Divina · ${esc(p.reading[0])}</p><div class="pdots">${dots}</div></div>
-      <p class="pray-step"><span class="pray-l">${i + 1}</span>${name} <span class="lectio-latin">${latin}</span></p>
+// Today's exercise state. Someone part-way through the old P·R·A·Y or Lectio lands on the nearest part; notes are kept.
+function wpState() {
+  const d = day();
+  if (!d.wp) {
+    const pr = d.pray || {}, lc = d.lectio || {}, notes = { ...(pr.notes || {}) };
+    if (lc.prayer && !notes.a) notes.a = lc.prayer;
+    d.wp = { i: Math.min(4, Math.max(pr.i || 0, lc.i || 0)), notes, word: lc.word || '', rested: false };
+  }
+  return d.wp;
+}
+function wpSummary(W) { const p = planToday(); return [`${p.reading[0]}${W.word ? ` · “${W.word}”` : ''}`, ...WP.filter(x => W.notes[x[2]]).map(x => `${x[1]}: ${W.notes[x[2]]}`)].join('\n'); }
+const wpOpen = () => Math.min(wpState().i, 4);
+function wpCard(p, f) {
+  const W = wpState(), i = Math.min(W.i, 4), [ref] = p.reading;
+  const steps = `<ol class="wp-steps" aria-label="Four parts">${WP.map((x, n) => `<li class="${n < i ? 'ok' : ''} ${n === i ? 'on' : ''}" ${n === i ? 'aria-current="step"' : ''}><b>${n < i ? '✓' : n + 1}</b><span>${x[0]}</span><i>${x[1]}</i></li>`).join('')}</ol>`;
+  if (i >= 4) return `<div class="wp" id="pr-prayer"><p class="eyebrow">Word and prayer</p>${steps}
+      <p class="h2 amen">Amen.</p>${W.word ? `<p class="lectio-word">“${esc(W.word)}”</p>` : ''}<p class="muted">You met with your Father over His Word. Carry this into the day:</p>
+      ${WP.filter(x => W.notes[x[2]]).map(x => `<p class="small"><b>${x[1]}:</b> ${esc(W.notes[x[2]])}</p>`).join('')}
+      <button class="link small" data-wp-again>Pray through again</button></div>`;
+  const [name, act, k, prompt, ph] = WP[i], fl = f[k][1];
+  return `<div class="wp" id="pr-prayer"><div class="row between center"><p class="eyebrow">Word and prayer</p>${tick('prayer', '✓ Prayed', 'Mark prayed')}</div>${steps}
+      <p class="pray-step"><span class="pray-l">${i + 1}</span>${name} <span class="lectio-latin">· ${act}</span></p>
       <p class="pray-prompt">${esc(prompt)}</p>
-      ${i === 1 ? `<label class="sr" for="lectio-word">The word or phrase</label><input id="lectio-word" maxlength="80" placeholder="One word or phrase" value="${esc(L.word || '')}">` : ''}
-      ${i === 2 ? `<label class="sr" for="lectio-prayer">Your prayer</label><textarea id="lectio-prayer" rows="3" maxlength="600" placeholder="Pray it in your own words.">${esc(L.prayer || '')}</textarea>` : ''}
-      ${i === 3 ? `<div class="row gap wrap lectio-rest">${[1, 3, 5].map(m => `<button class="btn small ghost" data-lectio-rest="${m}">${m} min of stillness</button>`).join('')}</div>` : ''}
-      <div class="row between"><button class="link small" data-lectio-back ${i === 0 ? 'hidden' : ''}>Back</button><button class="btn primary" data-lectio-next>${i === 3 ? 'Amen' : 'Next'}</button></div></section>`;
+      ${i === 1 ? `<label class="wp-lab" for="wp-word">Which word or phrase stays with you?</label><input id="wp-word" maxlength="80" placeholder="One word or phrase" value="${esc(W.word || '')}" autocomplete="off">
+        <p class="muted small">His forgiveness is promised: ${refLink('1 John 1:9')}.</p>` : ''}
+      ${i >= 2 ? `<p class="wp-focus small"><b>${esc(f[k][0])}:</b> ${esc(fl)}</p>` : ''}
+      ${i === 2 ? `<p class="muted small">${esc(PRAY[2][2])}</p>` : ''}
+      ${i === 3 ? `<p class="muted small">${refLink('Luke 22:42')} · ${refLink('Psalm 46:10')}</p>
+        <div class="row gap wrap wp-rest">${[1, 3, 5].map(m => `<button class="btn small ghost" data-wp-rest="${m}">${m} min of stillness</button>`).join('')}</div>
+        ${W.rested ? '<p class="small wp-kept">✓ You rested with Him.</p>' : ''}` : ''}
+      <label class="sr" for="wp-note">Your note, optional</label>
+      <textarea id="wp-note" rows="2" maxlength="400" placeholder="${esc(ph)}">${esc(W.notes[k] || '')}</textarea>
+      <div class="row between"><button class="link small wp-back" data-wp-back ${i === 0 ? 'hidden' : ''}>Back</button><button class="btn primary" data-wp-next>${i === 3 ? 'Amen' : 'Next'}</button></div></div>`;
 }
 
 // ---------- Bible ----------
@@ -228,54 +273,54 @@ function journal() {
 }
 
 // ---------- Mount ----------
-// Morning prayer: one step at a time (P · R · A · Y), with today's theme woven into each step.
-function prayCard(f) {
-  const st = day().pray ||= { i: 0, notes: {} }, steps = ['p', 'r', 'a', 'y'], i = Math.min(st.i, 4);
-  const dots = steps.map((k, n) => `<span class="pd ${n < i ? 'ok' : ''} ${n === i ? 'on' : ''}">${PRAY[n][0]}</span>`).join('');
-  if (i >= 4) return `<section class="card pray-card practice is-done" id="pr-prayer"><div class="row between"><p class="eyebrow">3 · Prayer · ${esc(f.title)}</p><div class="pdots">${dots}</div></div>
-      <p class="h2 amen">Amen.</p><p class="muted">You met with your Father this morning. Carry this into the day:</p>
-      ${steps.filter(k => st.notes[k]).map(k => `<p class="small"><b>${f[k][0]}:</b> ${esc(st.notes[k])}</p>`).join('') || ''}
-      <button class="link small" data-pray-again>Pray through again</button></section>`;
-  const k = steps[i], [name, prompt] = f[k], base = PRAY[i][2];
-  return `<section class="card pray-card practice ${practiceDone('prayer') ? 'is-done' : ''}" id="pr-prayer"><div class="row between center"><p class="eyebrow">3 · Prayer · ${esc(f.title)}</p>${tick('prayer')}</div><div class="pdots">${dots}</div>
-      <p class="pray-step"><span class="pray-l">${PRAY[i][0]}</span>${name}</p>
-      <p class="pray-prompt">${esc(prompt)}</p>
-      <p class="muted small">${esc(base)}</p>
-      <label class="sr" for="pray-note">A word to God</label>
-      <textarea id="pray-note" rows="2" maxlength="300" placeholder="Pray it in your own words. Write a line if it helps.">${esc(st.notes[k] || '')}</textarea>
-      <div class="row between"><button class="link small" data-pray-back ${i === 0 ? 'hidden' : ''}>Back</button><button class="btn primary" data-pray-next>${i === 3 ? 'Amen' : 'Next'}</button></div></section>`;
-}
-
 export function mount(root, params) {
   mountSpeak(root);
   mountWrite(root);
   // The owner's own goal (30 Nov 2026): the tracker is switched on for Aziel once; clients turn it on in Modules.
   if (isCoach() && !state.faith.writeAuto) { state.faith.writeAuto = true; setOn('faith.write', true); save(); rerender(); return; }
-  const pst = () => day().pray ||= { i: 0, notes: {} };
-  const keepNote = () => { const ta = root.querySelector('#pray-note'); if (ta) { const k = ['p', 'r', 'a', 'y'][pst().i]; pst().notes[k] = ta.value.trim(); } };
-  root.querySelector('[data-pray-next]')?.addEventListener('click', () => { keepNote(); pst().i++; if (pst().i >= 4) setPractice('prayer', true); save(); rerender(); });
   root.querySelectorAll('[data-pr-tick]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.prTick, on = !practiceDone(k); setPractice(k, on); if (on) toast(k === 'presence' ? 'Amen. He is with you.' : 'Amen.'); save(); rerender(); }));
   root.querySelectorAll('[data-pr-jump]').forEach(b => b.addEventListener('click', () => root.querySelector('#pr-' + b.dataset.prJump)?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
-  root.querySelector('[data-pray-back]')?.addEventListener('click', () => { keepNote(); pst().i = Math.max(0, pst().i - 1); save(); rerender(); });
-  root.querySelector('[data-pray-again]')?.addEventListener('click', () => { pst().i = 0; save(); rerender(); });
-  // Lectio Divina: one movement at a time; finishing marks today's reading done.
-  const keepLectio = () => { const L = day().lectio; if (!L) return; const w = root.querySelector('#lectio-word'), pz = root.querySelector('#lectio-prayer'); if (w) L.word = w.value.trim(); if (pz) L.prayer = pz.value.trim(); };
-  root.querySelector('[data-lectio-start]')?.addEventListener('click', () => { day().lectio = { i: 0 }; save(); rerender(); });
-  root.querySelector('[data-lectio-back]')?.addEventListener('click', () => { keepLectio(); day().lectio.i--; save(); rerender(); });
-  root.querySelector('[data-lectio-again]')?.addEventListener('click', () => { day().lectio = { i: 0 }; save(); rerender(); });
-  root.querySelectorAll('[data-lectio-rest]').forEach(b => b.addEventListener('click', () => {
-    timer.start('lectio', 'Rest in His presence', [{ label: 'Be still', sec: +b.dataset.lectioRest * 60, kind: 'work' }], { onDone: () => { setPractice('presence', true); save(); toast('Amen.'); if (location.hash.startsWith('#/faith')) rerender(); } });
+  // Word and prayer: one part at a time. Notes save as you type (debounced, never rebuilding the page under the cursor).
+  const keepWP = () => { const W = wpState(), i = W.i, w = root.querySelector('#wp-word'), ta = root.querySelector('#wp-note'); if (i >= 4) return; if (w) W.word = w.value.trim(); if (ta) W.notes[WP[i][2]] = ta.value.trim(); };
+  const journalWP = () => {
+    const W = wpState(); if (!W.word && !WP.some(x => W.notes[x[2]])) return;
+    const text = wpSummary(W), j = W.jid && state.faith.journal.find(e => e.id === W.jid);
+    if (j) j.text = text; else { W.jid = uid(); state.faith.journal.push({ id: W.jid, date: todayKey(), kind: 'prayer', text }); }
+  };
+  let typing = null;
+  root.querySelectorAll('#wp-note, #wp-word').forEach(el => el.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => { keepWP(); save(); }, 500); }));
+  root.querySelectorAll('#wp-note, #wp-word').forEach(el => el.addEventListener('blur', () => { clearTimeout(typing); keepWP(); save(); }));
+  root.querySelector('[data-wp-back]')?.addEventListener('click', () => { clearTimeout(typing); keepWP(); const W = wpState(); W.i = Math.max(0, W.i - 1); save(); rerender(); });
+  root.querySelector('[data-wp-again]')?.addEventListener('click', () => { const W = wpState(); W.i = 0; save(); rerender(); });
+  root.querySelectorAll('[data-wp-rest]').forEach(b => b.addEventListener('click', () => {
+    timer.start('wordprayer', 'Rest in His presence', [{ label: 'Be still', sec: +b.dataset.wpRest * 60, kind: 'work' }], { onDone: () => {
+      setPractice('presence', true); wpState().rested = true; save(); toast('Amen. Presence is done for today.');
+      // Never rebuild the page while someone is typing.
+      if (location.hash.startsWith('#/faith') && !/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '')) rerender();
+    } });
   }));
-  root.querySelector('[data-lectio-next]')?.addEventListener('click', () => {
-    keepLectio(); const L = day().lectio, p = planToday();
-    if (L.i === 2 && L.prayer && !L.saved) { state.faith.journal.push({ id: uid(), date: todayKey(), kind: 'prayer', text: `${p.reading[0]}${L.word ? ` · “${L.word}”` : ''}\n${L.prayer}` }); L.saved = true; }
-    L.i++;
-    if (L.i >= 4) { if (!p.doneToday) (state.faith.progress[p.id] ||= {})[p.idx] = todayKey(); setPractice('pages', true); if (L.prayer) setPractice('prayer', true); }
+  root.querySelector('[data-wp-next]')?.addEventListener('click', () => {
+    clearTimeout(typing); keepWP(); const W = wpState(), p = planToday();
+    if (W.i === 0) { if (!p.doneToday) (state.faith.progress[p.id] ||= {})[p.idx] = todayKey(); setPractice('pages', true); }
+    if (W.i === 2) { setPractice('prayer', true); journalWP(); }
+    if (W.i === 3) { setPractice('prayer', true); journalWP(); toast('Amen.'); }
+    W.i = Math.min(4, W.i + 1);
     save(); rerender();
   });
   mountRoom(root);
   root.querySelector('[data-gift-pick]')?.addEventListener('change', e => { const d = day(); d.giftPick = +e.target.value; d.giftDone = false; save(); rerender(); });
-  root.querySelector('[data-gift-done]')?.addEventListener('click', () => { const d = day(); d.giftDone = !d.giftDone; if (d.giftDone) { setStep('faith', true); toast('Amen. Used for the good of others.'); } save(); rerender(); });
+  // Typed words are kept as they are typed; the screen is never redrawn under the cursor.
+  root.querySelectorAll('[data-gift-f]').forEach(el => el.addEventListener('input', () => { giftBag(giftIndex()).v[el.dataset.giftF] = el.value; save(); }));
+  root.querySelector('[data-gift-copy]')?.addEventListener('click', async () => { const t = [...root.querySelectorAll('textarea[data-gift-f]')].map(x => x.value.trim()).filter(Boolean).join('\n'); if (!t) return toast('Nothing written yet'); try { await navigator.clipboard.writeText(t); toast('Copied'); } catch { toast('Select the text and copy it'); } });
+  root.querySelector('[data-gift-done]')?.addEventListener('click', () => { const d = day(); d.giftDone = !d.giftDone;
+    if (d.giftDone) { setStep('faith', true);
+      // A named person makes it an act of love in Family too (same shape as Family's own log).
+      const i = giftIndex(), g = giftBag(i), wk = GIFT_DO[i].findIndex(f => f[0] === 'who');
+      if (wk >= 0 && (g.v[wk] || (g.v[wk + 'n'] || '').trim()) && !g.logged) {
+        const what = GIFT_DO[i].map((f, k) => f[0] !== 'who' ? (g.v[k] || '').trim() : '').filter(Boolean)[0] || GIFTS[i][1];
+        state.family.log.push({ id: uid(), date: todayKey(), personId: g.v[wk] || '', how: ((g.v[wk] ? '' : (g.v[wk + 'n'] || '').trim() + ': ') + what).slice(0, 200) }); g.logged = true; }
+      toast('Amen. Used for the good of others.'); }
+    save(); rerender(); });
   // Today: load the passage text and the "done" button.
   const pass = root.querySelector('[data-passage]');
   if (pass) {

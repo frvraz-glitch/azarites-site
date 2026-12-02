@@ -17,7 +17,7 @@ export function render(params) {
   const body = sub === 'rest' ? rest() : sub === 'fuel' ? fuel() : move();
   const sb = SUBS();
   return head('Fitness', 'Care for the body God gave you.') + (sb.length > 1 ? tabs(sb, sub) : '') + body
-    + (sub === 'move' ? moduleShelf('fitness', [['fitness.programme', '#/fitness'], ['fitness.plans', '#/fitness'], ['fitness.rest', '#/fitness/rest'], ['fitness.fuel', '#/fitness/fuel']]) : '')
+    + (sub === 'move' ? moduleShelf('fitness', [['fitness.programme', '#/fitness'], ['fitness.plans', '#/fitness'], ['fitness.rest', '#/fitness/rest'], ['fitness.fuel', '#/fitness/fuel'], ['fitness.reset', '#/reset'], ['fitness.shop', '#/reset/shop']]) : '')
     + `<p class="muted small note">Your body is a temple of the Holy Spirit (${refLink('1 Corinthians 6:19-20')}). We care for it out of gratitude, not to earn anything. If you have a health condition, are pregnant or are new to exercise, talk with your doctor first.</p>`;
 }
 

@@ -103,7 +103,7 @@ export function icsText() {
     return ['BEGIN:VEVENT', `UID:azr-coach-${p}@azarites`, `DTSTAMP:${stamp}`, `DTSTART:${t}T${hm}00`, 'DURATION:PT10M', 'RRULE:FREQ=DAILY',
       `SUMMARY:${icsEsc(`${PILLARS[p].name}: ${LABEL[p]}`)}`, `DESCRIPTION:${icsEsc(`${pl.cue}. On a full day: ${smallFor(p)}`)}`,
       'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEsc(LABEL[p])}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT'].join('\r\n'); });
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Azarites//AZR Coach//EN', 'CALSCALE:GREGORIAN', ...ev, 'END:VCALENDAR'].join('\r\n') + '\r\n';
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Azarites//Azarites App//EN', 'CALSCALE:GREGORIAN', ...ev, 'END:VCALENDAR'].join('\r\n') + '\r\n';
 }
 
 // ---------- coming back after a gap ----------

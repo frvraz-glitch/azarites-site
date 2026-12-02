@@ -25,6 +25,7 @@ import * as sabbath from './views/sabbath.js';
 import * as modulesView from './views/modules.js';
 import * as rites30 from './views/rites30.js';
 import * as profess from './views/profess.js';
+import * as reset from './views/reset.js';
 import { isOn, locked } from './modules.js';
 import { syncAmbient } from './ambient.js';
 import { startNexus } from './nexus-coach.js';
@@ -41,13 +42,13 @@ const TABS = [
   ['field', 'Field', icons.field],
   ['family', 'Family', icons.family],
 ];
-const ROUTES = { welcome, home, faith, fitness, family, field, frame, me, connect, audit, feedback, coach: coachView, journey, evening, sabbath, modules: modulesView, rites30, profess };
+const ROUTES = { welcome, home, faith, fitness, family, field, frame, me, connect, audit, feedback, coach: coachView, journey, evening, sabbath, modules: modulesView, rites30, profess, reset };
 // 24 Nov 2026: screens that belong to a Module. When the module is off, the screen shows a quiet card instead.
 const ROUTE_MOD = { sabbath: 'faith.sabbath', evening: 'home.evening', 'faith/plans': 'faith.plans', 'faith/cards': 'faith.cards', 'faith/journal': 'faith.journal', 'faith/prayer': 'faith.prayerlist',
   'fitness/rest': 'fitness.rest', 'fitness/fuel': 'fitness.fuel', 'frame/transform': 'frame.transform', 'frame/declare': 'frame.library', 'frame/thoughts': 'frame.thoughts', 'frame/care': 'frame.care', 'frame/wellbeing': 'frame.wellbeing',
-  'field/goals': 'field.goals', 'field/blueprint': 'field.path', 'field/m': 'field.path' };
+  reset: 'fitness.reset', 'reset/shop': 'fitness.shop', 'field/goals': 'field.goals', 'field/blueprint': 'field.path', 'field/m': 'field.path' };
 const modOf = (route, params) => ROUTE_MOD[route + '/' + (params[0] || '')] || ROUTE_MOD[route];
-const TAB_OF = { connect: 'home', audit: 'home', feedback: 'home', coach: 'home', me: 'home', journey: 'home', evening: 'home', sabbath: 'faith', modules: 'home', rites30: 'home', profess: 'faith' };
+const TAB_OF = { connect: 'home', audit: 'home', feedback: 'home', coach: 'home', me: 'home', journey: 'home', evening: 'home', sabbath: 'faith', modules: 'home', rites30: 'home', profess: 'faith', reset: 'fitness' };
 
 // Plain-words help for each tab, opened by the ? button.
 const HELP = {
@@ -120,6 +121,14 @@ const HELP = {
     'The <b>phone-down timer</b> counts quietly and saves minutes only, on this device.',
     'Rest is a gift (Mark 2:27), not a score. No streaks, no targets.',
   ]],
+  reset: ['The December Reset is 40 days of simple daily anchors, from 1 December to 9 January.', [
+    '<b>Today</b>: tick the six anchors as you go. Your ticks are private to you.',
+    '<b>Week</b>: the same seven-day rhythm every week, four ten-day phases, and the training sessions.',
+    '<b>Food</b> and <b>Juice</b>: the plate, meal ideas and eight vegetable-first recipes. Juice goes with meals, never in place of them.',
+    '<b>Ten</b>: ten health principles behind the anchors, and the ten-minute morning priming.',
+    '<b>Shop</b>: a tick-off list for the week. Add your own items and clear the ticks each Saturday.',
+    'General guidance only. See your GP about anything medical.',
+  ]],
   modules: ['Modules keep the app simple.', [
     'Everyone starts with the core: Today\'s five rites on Home and one guided practice on each pillar.',
     'Modules are deeper tools. After your Alignment Audit, you and your coach switch on only the ones that fit this season.',
@@ -176,8 +185,8 @@ export function rerender({ keepScroll = true } = {}) {
   else if (keepScroll) window.scrollTo(0, y);
   document.body.dataset.route = route;
   document.querySelectorAll('.tabbar a, .home-fab').forEach(a => a.classList.toggle('on', a.dataset.tab === (TAB_OF[route] || route)));
-  const label = { me: 'Me', welcome: 'Welcome', connect: 'Connect', audit: 'Alignment Audit', coach: 'Coach view', journey: 'Your journey', evening: 'Evening', sabbath: 'Sabbath and focus', modules: 'Modules', rites30: 'RITES 30', profess: 'Profess this daily' }[route] || route[0].toUpperCase() + route.slice(1);
-  document.title = `AZR Coach · ${label}`;
+  const label = { me: 'Me', welcome: 'Welcome', connect: 'Connect', audit: 'Alignment Audit', coach: 'Coach view', journey: 'Your journey', evening: 'Evening', sabbath: 'Sabbath and focus', modules: 'Modules', rites30: 'RITES 30', profess: 'Profess this daily', reset: 'December Reset' }[route] || route[0].toUpperCase() + route.slice(1);
+  document.title = `Azarites · ${label}`;
 }
 
 function shell() {

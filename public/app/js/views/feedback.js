@@ -34,7 +34,7 @@ export function mount(root) {
     };
     if (!body.good && !body.hard && !body.idea && !body.rating) return toast('Add a rating or a few words first');
     if (!ready()) {
-      const text = `AZR Coach feedback\nArea: ${body.area}\nRating: ${body.rating ? RATING[body.rating - 1] : '–'}\nWorking: ${body.good}\nIn the way: ${body.hard}\nIdeas: ${body.idea}`;
+      const text = `Azarites feedback\nArea: ${body.area}\nRating: ${body.rating ? RATING[body.rating - 1] : '–'}\nWorking: ${body.good}\nIn the way: ${body.hard}\nIdeas: ${body.idea}`;
       try { await navigator.clipboard.writeText(text); toast('Copied. Paste it into a message to your coach.'); } catch { toast('Open the app from your claude.ai link to send feedback.'); }
       return;
     }
