@@ -1,7 +1,7 @@
 // azarites.com API: one router for the store, sign-in, the member app's data and the admin.
 import {
   json, ok, fail, redirect, HttpError, body, cookie, clearCookie, getCookie, cleanEmail, cleanPhone, str, safeNext,
-  sign, unsign, sha256, uid, now, money, esc,
+  sign, unsign, sha256, uid, now, money, esc, safeEqual,
 } from '../../lib/util.js';
 import { one, all, run, upsertUser, entitlements, hasAccess, grant, limited, firstTime, revokeByOrder } from '../../lib/db.js';
 import { currentUser, startSession, endSession } from '../../lib/session.js';
@@ -14,6 +14,7 @@ import { recordOrder, syncSubscription, fulfilClaim } from '../../lib/fulfil.js'
 import { openSlots, holdSlot, bookingById, ics } from '../../lib/booking.js';
 import { complete, aiReady, spentThisMonth } from '../../lib/ai.js';
 import { can } from '../../lib/access.js';
+import { runDaily, stopMail } from '../../lib/journey-mail.js';
 import { PRODUCTS, SETTINGS, bySlug, grantsOf, priceOf, publicProduct } from '../../content/catalog.js';
 import { COURSES } from '../../content/courses/index.js';
 import { LETTERS } from '../../content/letters/index.js';
@@ -32,7 +33,7 @@ export async function onRequest(ctx) {
   try {
     if (!env.SESSION_SECRET || String(env.SESSION_SECRET).length < 32) return fail(500, 'Server not configured (SESSION_SECRET)');
     // CSRF: state-changing requests must come from our own pages (webhooks and Apple's form post excepted).
-    const exempt = ['/api/stripe/webhook', '/api/auth/apple/callback'];
+    const exempt = ['/api/stripe/webhook', '/api/auth/apple/callback', '/api/cron/daily', '/api/email/stop'];
     if (request.method !== 'GET' && !exempt.includes(path)) {
       const origin = request.headers.get('Origin');
       if (!origin || origin !== url.origin) return fail(403, 'Bad origin');
@@ -543,6 +544,32 @@ on('GET', '/api/letter/issue', async c => {
   if (!l) throw new HttpError(404, 'Not found');
   if (l.paid && !(await hasAccess(c.env, await c.me(), 'letter'))) return ok({ issue: { ...l, body: null }, locked: true });
   return ok({ issue: l });
+});
+
+// ============ member emails (RITES 30 eve and nudges) ============
+// Called once a morning by the azarites-cron Worker: Authorization: Bearer <CRON_SECRET>. ?dry=1 plans without sending.
+on('POST', '/api/cron/daily', async c => {
+  const auth = c.request.headers.get('Authorization') || '';
+  if (!c.env.CRON_SECRET || !safeEqual(auth, 'Bearer ' + c.env.CRON_SECRET)) throw new HttpError(404, 'Not found');
+  return ok(await runDaily(c.env, { dry: c.url.searchParams.get('dry') === '1' }));
+});
+// Stop RITES 30 reminders. GET shows a confirm page (mail scanners open links); POST stops (also one-click unsubscribe).
+const stopPage = (title, body, form = '') => new Response(`<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title} · Azarites</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#060607;color:#F2F0EC;font:17px/1.6 -apple-system,BlinkMacSystemFont,sans-serif}main{max-width:420px;padding:24px;text-align:center}p{color:#A2A7B0}a{color:#fff}button{font:600 16px/1 inherit;padding:16px 24px;min-height:52px;width:100%;background:#fff;color:#060607;border:0;cursor:pointer;margin-top:18px}</style></head>
+<body><main><p style="letter-spacing:.28em;font:500 12px monospace">AZARITES</p><h1 style="font-size:26px;margin:12px 0">${title}</h1><p>${body}</p>${form}</main></body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY' } });
+on('GET', '/api/email/stop', async c => {
+  const t = c.url.searchParams.get('t') || '';
+  if (!(await unsign(c.env.SESSION_SECRET, t, 'stop'))) return stopPage('Link not valid', 'This link has expired or was changed. Email rites@azarites.com to stop the reminders.');
+  return stopPage('Stop RITES 30 reminders?', 'You won\'t get the "tomorrow is day 1" or "pick it up today" emails. Sign-in codes and receipts still come.',
+    `<form method="post" action="/api/email/stop"><input type="hidden" name="t" value="${esc(t)}"><button>Stop reminders</button></form><p style="margin-top:18px"><a href="/app/">Back to the app</a></p>`);
+});
+on('POST', '/api/email/stop', async c => {
+  const f = await c.request.formData().catch(() => null);
+  const t = String(f?.get('t') || c.url.searchParams.get('t') || '');
+  const v = await unsign(c.env.SESSION_SECRET, t, 'stop');
+  if (!v?.uid) return stopPage('Link not valid', 'This link has expired or was changed. Email rites@azarites.com to stop the reminders.');
+  await stopMail(c.env, v.uid);
+  return stopPage('Reminders stopped', 'You won\'t get RITES 30 reminder emails again. The app is still yours, any time.', '<p style="margin-top:18px"><a href="/app/">Open the app</a></p>');
 });
 
 // ============ AI ============
