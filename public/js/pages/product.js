@@ -37,7 +37,7 @@ const memberMore = () => `<section class="band raised"><div class="in stack-l"><
 const emailField = (label = 'Email') => `<div><label class="f" for="em">${label}</label><input id="em" type="email" autocomplete="email" required value="${esc(M?.user?.email || '')}" placeholder="you@example.com"></div>`;
 const payButtons = (canPaypal = true) => `<button class="btn primary block" data-pay="stripe">Pay securely</button>
   ${canPaypal && PAY.paypal ? '<button class="btn block" data-pay="paypal">Pay with PayPal</button>' : ''}
-  <p class="tiny dim">${PAY_NOTE}${canPaypal && PAY.paypal ? ' Or PayPal.' : ''} Your access link is emailed straight after.</p>`;
+  <p class="tiny dim">${PAY_NOTE}${canPaypal && PAY.paypal ? ' Or PayPal.' : ''} Your access link is emailed straight after. <a href="/terms/">Terms and refunds</a>.</p>`;
 
 function box() {
   const pr = P.prices || [];
@@ -58,7 +58,7 @@ function box() {
     case 'call': return `${priceOpts}<p class="lab">Pick a time</p><div id="slots" class="stack"><div class="skel" style="min-height:80px"></div></div>
       <p class="tiny dim" id="tzline"></p>${payButtons()}${bump()}${msg}`;
     case 'membership': return `${priceOpts}<ul class="ticks small"><li>Your private app inside azarites.com</li><li>Sign in with Google, Apple, email or mobile</li><li>Cancel in one click, any time</li></ul>
-      ${isOwned() ? '<a class="btn primary block" href="/app/">Open the app</a><p class="tiny dim">You\'re already a member.</p>' : `<button class="btn primary block" data-pay="stripe">Join now</button><p class="tiny dim">${PAY_NOTE} Renews ${pr[0]?.interval === 'year' ? 'yearly' : 'monthly'} until you cancel.</p>`}${msg}`;
+      ${isOwned() ? '<a class="btn primary block" href="/app/">Open the app</a><p class="tiny dim">You\'re already a member.</p>' : `<button class="btn primary block" data-pay="stripe">Join now</button><p class="tiny dim">${PAY_NOTE} Renews ${pr[0]?.interval === 'year' ? 'yearly' : 'monthly'} until you cancel. <a href="/terms/">Terms and refunds</a>.</p>`}${msg}`;
     default: return `${priceOpts}${isOwned() ? '<a class="btn primary block" href="/account/">It\'s in your library</a>' : payButtons()}${bump()}${msg}`;
   }
 }

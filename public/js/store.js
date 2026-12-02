@@ -58,7 +58,7 @@ export function chrome(active = '') {
   document.body.prepend(header);
   const footer = document.createElement('footer');
   footer.innerHTML = `<div class="in"><div class="row spread"><a class="brand" href="/"><img src="${MARK}" alt="" width="44" height="29"><span>AZARITES</span></a>
-    <div class="row"><a href="/shop/">Shop</a><a href="/join/">Membership</a><a href="/letter/">The Letter</a><a href="/account/">Account</a><a href="/privacy">Privacy</a><a href="https://instagram.com/azarites" rel="noopener">@azarites</a></div></div>
+    <div class="row"><a href="/shop/">Shop</a><a href="/join/">Membership</a><a href="/letter/">The Letter</a><a href="/account/">Account</a><a href="/privacy">Privacy</a><a href="/terms/">Terms</a><a href="https://instagram.com/azarites" rel="noopener">@azarites</a></div></div>
     <p class="crisis">If you're struggling, reach out to a pastor, mentor, friend or family member. In an emergency, call your local emergency number (000 in Australia). Azarites is coaching and education, not medical or mental health treatment.</p></div>`;
   document.body.append(footer);
   me().then(m => {
