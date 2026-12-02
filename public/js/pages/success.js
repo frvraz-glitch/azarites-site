@@ -30,7 +30,7 @@ function show(d) {
     ? `<a class="btn primary block" href="${d.member ? '/app/' : call ? '/account/#bookings' : '/account/'}">${d.member ? 'Open the Azarites app' : call ? 'See my booking' : 'Open my library'}</a>`
     : `<div class="stack"><p class="lab">${d.member ? 'Set up your member profile' : 'Open your library'}</p>
         <p class="muted">${d.email ? `A private link is on its way to <b>${esc(d.email)}</b>. It works once and signs you straight in.` : 'Your private link is on its way by email.'}</p>
-        <p class="muted small">Or do it now from this browser: sign in any way you like (Google, Apple, email or mobile) and ${d.member ? 'your membership' : 'your purchase'} comes with you.</p>
+        <p class="muted small">Or do it now from this browser: sign in any way you like (Google or your email) and ${d.member ? 'your membership' : 'your purchase'} comes with you.</p>
         <a class="btn primary block" href="/signin/?next=${d.member ? '/app/' : '/account/'}">Set up my profile now</a></div>`;
   $('#main').innerHTML = `<div class="in"><div class="auth stack-l">
     <div class="stack"><p class="lab">Confirmed</p><h1 style="font-size:clamp(32px,6vw,48px)">${d.member ? 'Welcome to Azarites.' : 'It\'s yours.'}</h1><p class="muted">${esc(titles)}${call ? '. Your time is held and confirmed; the details are in your email.' : ''}</p></div>

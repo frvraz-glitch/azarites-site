@@ -23,7 +23,7 @@ async function render() {
       ${methods.apple ? `<a class="btn" href="/api/auth/apple?next=${encodeURIComponent(next)}">${A}Continue with Apple</a>` : ''}
     </div>
     ${methods.google || methods.apple ? '<div class="or">or</div>' : ''}
-    ${methods.email || methods.phone ? `<div class="seg" role="group" aria-label="Sign in with">
+    ${methods.email && methods.phone ? `<div class="seg" role="group" aria-label="Sign in with">
       ${methods.email ? '<button type="button" data-mode="email" aria-pressed="true">Email</button>' : ''}${methods.phone ? `<button type="button" data-mode="phone" aria-pressed="${!methods.email}">Mobile</button>` : ''}</div>
     <form id="f1" class="stack" novalidate>
       <div data-for="email"><label class="f" for="email">Email</label><input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></div>

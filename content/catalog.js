@@ -52,11 +52,11 @@ export const PRODUCTS = [
   {
     slug: 'consult', type: 'call', status: 'live',
     title: 'One-on-one session with Coach Az',
-    tagline: 'One hour. Your hardest face of life, laid out plainly.',
+    tagline: 'One hour. The RITE that\'s hardest right now, laid out plainly.',
     image: '/assets/coach-az.webp',
     description: [
       'Sixty minutes on a video call with Aziel, founder of Azarites.',
-      'Bring the face of life that went quiet first: faith, body, mind, family or work.',
+      'Bring the RITE that went quiet first: Spirit, Soul, Soma, Social or Steward.',
       'You leave with one next step and the verse that carries it.',
       'Coaching and education, not medical or mental health treatment.',
     ],
@@ -78,7 +78,7 @@ export const PRODUCTS = [
     prices: [{ id: 'once', label: 'Six weeks', amount: 50000 }],
     grants: ['coaching-6', 'app'],
     accessDays: 56, // six weeks of calls plus two weeks to finish well
-    questions: ['What face of life feels hardest right now?', 'What do you hope is different in six weeks?', 'Where are you on Instagram or YouTube, if anywhere?'],
+    questions: ['Which RITE feels hardest right now: Spirit, Soul, Soma, Social or Steward?', 'What do you hope is different in six weeks?', 'Where are you on Instagram or YouTube, if anywhere?'],
   },
 
 
