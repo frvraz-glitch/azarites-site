@@ -20,7 +20,7 @@ export const PLANS = {
     for: 'Belonging, adoption and the Father\'s love.',
     days: [
       ['Galatians 4:4-7', 'You are no longer a slave but a child and an heir.', 'Abba, Father! I am no longer a slave. I am Your own child and Your heir.'],
-      ['Romans 8:14-17', 'The Spirit of adoption replaces the spirit of fear.', 'Father, You have not given me a spirit of fear. Your Spirit of adoption lives in me, and I cry, "Abba!"'],
+      ['Romans 8:14-17', 'The Spirit of adoption replaces the spirit of fear.', 'Father, I did not receive a spirit of slavery that leads back to fear. I received the Spirit of sonship, and I cry, "Abba!"'],
       ['Luke 15:11-24', 'The Father runs to the returning son before his speech is finished.', 'Father, while I am still a long way off, You see me and run to welcome me home.'],
       ['John 14:18', 'Jesus promised He would not leave us as orphans.', 'Jesus, You will never leave me an orphan. You come to me.'],
       ['Psalm 27:10', 'Even if father and mother forsake me, the Lord takes me in.', 'Even if my father and mother leave me, You, YHWH, take me in as Your own.'],
