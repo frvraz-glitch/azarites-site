@@ -83,7 +83,7 @@ const HELP = {
     '<b>Your Path</b> is a step-by-step journey: Identity, Vision, Mission, Calling, Assignment, Goals, and Move forward.',
     'Each step has short modules (5–15 minutes): a little teaching, Scripture, and a few questions.',
     'Your answers build <b>My Blueprint</b>, a one-page summary you can share with your coach.',
-    '<b>A brother to walk with</b>: on Weekly steps, name one brother and share this week\'s step with him through your phone\'s share sheet. You choose the person and press send.',
+    '<b>A friend to walk with</b>: on Weekly steps, name one friend and share this week\'s step with them through your phone\'s share sheet. You choose the person and press send.',
     'Go in order the first time. Come back and update it as life changes.',
   ]],
   connect: ['Coach Connect is where you talk with your coaches.', [
@@ -279,7 +279,7 @@ async function boot() {
     const [b, c, v1, v2] = a.getAttribute('href').split('/').slice(3).map(x => x === '' ? 0 : +x);
     const r = { b, c, v1, v2 }, label = refLabel(r);
     sheet(`<p class="eyebrow">Read</p><p class="h3">${esc(label)}</p><div class="passage" data-pop><p class="muted small">Loading…</p></div>
-      <div class="row gap wrap pop-acts"><a class="btn primary small" href="#/faith/read/${b}/${c}/${v1 || ''}/${v2 || ''}">📖 Open the chapter</a><a class="btn small ghost" href="${nkjvUrl(b, c)}" target="_blank" rel="noopener">NKJV ↗</a><a class="btn small ghost" href="${tptUrl(b, c)}" target="_blank" rel="noopener">TPT ↗</a></div><p class="muted small">BSB</p>`);
+      <div class="row gap wrap pop-acts"><a class="btn primary small" href="#/faith/read/${b}/${c}/${v1 || ''}/${v2 || ''}">📖 Open the chapter</a><a class="btn small ghost" href="${nkjvUrl(b, c)}" target="_blank" rel="noopener">NKJV ↗</a><a class="btn small ghost" href="${tptUrl(b, c)}" target="_blank" rel="noopener">TPT ↗</a></div>`);
     getBible().then(bb => {
       const vs = passageText(bb, r), box = document.querySelector('[data-pop]'); if (!box) return;
       box.innerHTML = vs.length ? vs.map(v => `<p class="verse" data-pv="${esc(refLabel({ b, c, v1: v.v }))}"><sup>${v.v}</sup> ${esc(v.t)}</p>`).join('') + '<p class="muted small">Tap a verse to save it, or turn it into a declaration or prayer.</p>' : '<p class="muted small">Couldn\'t find that passage.</p>';

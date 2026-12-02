@@ -1,5 +1,5 @@
 // Shared by every store, account and member page: header and footer, the API helper, the signed-in person,
-// money formatting and first-touch attribution (which channel brought this man: Instagram, TikTok, YouTube…).
+// money formatting and first-touch attribution (which channel brought this person: Instagram, TikTok, YouTube…).
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

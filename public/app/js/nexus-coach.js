@@ -11,7 +11,7 @@ export const STUDIO_URL = 'https://claude.ai/artifact/V6JkZaU2F2hbGGD4fnXGiK';
 const SCREENS = [
   ['🏠', 'Home', 'Today at a glance: the One Thing, five steps, check-in', '#/home', 'Today'],
   ['✝️', 'Faith · Today', 'Today\'s reading and a prayer guide', '#/faith', 'Faith'],
-  ['📖', 'Bible', 'The whole Bible (KJV)', '#/faith/bible', 'Faith'],
+  ['📖', 'Bible', 'The whole Bible', '#/faith/bible', 'Faith'],
   ['🗺️', 'Reading plans', 'Choose a plan for your season', '#/faith/plans', 'Faith'],
   ['✍️', 'Journal', 'Thankful, praying, learning', '#/faith/journal', 'Faith'],
   ['🙏', 'Prayer list', 'What you are praying for, with answered dates', '#/faith/prayer', 'Faith'],
@@ -37,7 +37,7 @@ const SCREENS = [
   ['🧭', 'Your Path', 'Identity → Vision → Mission → Calling → Assignment → Goals', '#/field', 'Field'],
   ['📜', 'My Blueprint', 'Your one-page summary', '#/field/blueprint', 'Field'],
   ['👣', 'Weekly steps', 'This week\'s step on your path', '#/field/steps', 'Field'],
-  ['🤝', 'Share my step with a brother', 'Send this week\'s step to one brother (Proverbs 27:17)', '#/field/steps', 'Field'],
+  ['🤝', 'Share my step with a friend', 'Send this week\'s step to one friend (Proverbs 27:17)', '#/field/steps', 'Field'],
   ['💬', 'Message my coach', 'Private messages with your human coach', '#/connect', 'Coach'],
   ['✨', 'AI coach', 'Think it through with Claude, any time', '#/connect/ai', 'Coach'],
   ['📊', 'Where your week went', 'Days with a step in SPIRIT, SOUL, SOMA, SOCIAL and STEWARD', '#/home', 'Today'],

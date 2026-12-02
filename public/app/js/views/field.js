@@ -345,20 +345,20 @@ const GOAL_EG = {
   frame: 'e.g. In bed by 10:30 pm, five nights a week',
 };
 
-// Accountability brother (15 Nov 2026): share this week's step with one named brother through the phone's share sheet.
-// "As iron sharpens iron, so a man sharpens the countenance of his friend" (Proverbs 27:17). Nothing is sent from the app itself:
-// you choose the person and press send. His name stays on this device. A draft Scripture pairing for Sefiel's check.
+// Accountability friend (15 Nov 2026; for everyone, 2 Dec 2026): share this week's step with one named friend through the phone's share sheet.
+// "As iron sharpens iron, so one man sharpens another" (Proverbs 27:17, BSB). Nothing is sent from the app itself:
+// you choose the person and press send. Their name stays on this device. A draft Scripture pairing for Sefiel's check.
 function brotherBlock(cur) {
   const b = state.profile.brother || '';
-  return `<div class="brother"><hr class="sep"><p class="eyebrow">A brother to walk with</p>
-    <p class="muted small">“As iron sharpens iron, so a man sharpens the countenance of his friend.” ${refLink('Proverbs 27:17')}</p>
-    <label class="field"><span>His first name</span><input data-brother value="${esc(b)}" maxlength="40" placeholder="e.g. Sam"></label>
-    <button class="btn" data-share-step="${cur.id}">${b ? `Share this step with ${esc(b)}` : 'Share this step with a brother'}</button>
-    ${cur.sharedAt ? `<p class="muted small ok-text">Shared${cur.sharedWith ? ' with ' + esc(cur.sharedWith) : ''} on ${fmtDate(cur.sharedAt)}. Ask him how his week is going too.</p>` : ''}</div>`;
+  return `<div class="brother"><hr class="sep"><p class="eyebrow">A friend to walk with</p>
+    <p class="muted small">“As iron sharpens iron, so one man sharpens another.” ${refLink('Proverbs 27:17')}</p>
+    <label class="field"><span>Their first name</span><input data-brother value="${esc(b)}" maxlength="40" placeholder="e.g. Sam"></label>
+    <button class="btn" data-share-step="${cur.id}">${b ? `Share this step with ${esc(b)}` : 'Share this step with a friend'}</button>
+    ${cur.sharedAt ? `<p class="muted small ok-text">Shared${cur.sharedWith ? ' with ' + esc(cur.sharedWith) : ''} on ${fmtDate(cur.sharedAt)}. Ask them how their week is going too.</p>` : ''}</div>`;
 }
 function shareText(step) {
   const b = state.profile.brother;
-  return `${b ? b + ', this' : 'This'} week I'm taking one step: ${step.text}\n\nWould you ask me on Saturday how it went? “As iron sharpens iron, so a man sharpens the countenance of his friend” (Proverbs 27:17).\n\nWhat's your step this week? I'd love to pray for you.`;
+  return `${b ? b + ', this' : 'This'} week I'm taking one step: ${step.text}\n\nWould you ask me on Saturday how it went? “As iron sharpens iron, so one man sharpens another” (Proverbs 27:17).\n\nWhat's your step this week? I'd love to pray for you.`;
 }
 
 function stepsWidget() {

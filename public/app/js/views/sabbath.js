@@ -15,7 +15,7 @@ const GUIDES = [
     ['⚙️', 'Settings › Focus', 'Open <b>Settings</b>, then tap <b>Focus</b>.'],
     ['➕', 'Focus', 'Tap <b>+</b> (top right), then <b>Custom</b>.'],
     ['🕊️', 'New Focus', 'Name it <b>Sabbath</b>. Pick an icon and colour.', 'Then tap Customise Focus.'],
-    ['👨‍👩‍👦', 'People', 'Choose who can still reach you.', 'Family, your brother, your pastor.'],
+    ['👨‍👩‍👦', 'People', 'Choose who can still reach you.', 'Family, a close friend, your pastor.'],
     ['📱', 'Apps', 'Allow only what you want.', 'Phone and Messages are a good start.'],
     ['⏰', 'Add Schedule › Time', 'Set your day and hours.', 'e.g. Sunday, sunrise to sunset.'],
     ['🌅', 'Customise Screens', 'Optional: pick a quiet Lock Screen and hide badges.'],
@@ -70,7 +70,7 @@ export function render() {
     + `<section class="card sab-frame"><p class="eyebrow">Draft for Sefiel to check</p>
       <p class="serif-quote">“Remember the Sabbath day, to keep it holy… For in six days the LORD made the heavens and the earth, the sea, and all that is in them, and rested the seventh day.”</p>
       <p class="muted small">${refLink('Exodus 20:8-11')}</p>
-      <p class="serif-quote">“The Sabbath was made for man, and not man for the Sabbath.”</p>
+      <p class="serif-quote">“The Sabbath was made for man, not man for the Sabbath.”</p>
       <p class="muted small">${refLink('Mark 2:27')}. Rest is a gift from God. It is not a task to get right, and nothing here is scored.</p></section>`
     + GUIDES.map(g => { const [id, ic, t, sub, steps] = g; return `<details class="card sab-guide" id="sab-${id}"><summary><span class="sab-ic">${ic}</span><span class="grow"><b>${t}</b><br><span class="muted small">${sub} · ${steps.length} steps</span></span></summary>
         ${stepper(g)}</details>`; }).join('')

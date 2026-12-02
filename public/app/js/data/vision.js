@@ -37,7 +37,7 @@ export const GOAL_IDEAS = {
   ],
   family: [
     ['Have one intentional catch-up with each family member every month', 'count', 12, 'months', 'Text Mum to book coffee this week'],
-    ['Meet with a brother weekly for accountability, 40 weeks this year', 'count', 40, 'weeks', 'Ask one man this week to meet on Thursdays'],
+    ['Meet with a friend weekly for accountability, 40 weeks this year', 'count', 40, 'weeks', 'Ask one friend this week to meet on Thursdays'],
     ['Serve at church or in my community twice a month', 'count', 24, 'times', 'Ask my pastor where help is needed'],
   ],
 };

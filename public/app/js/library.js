@@ -73,7 +73,7 @@ export const setGuess = fn => { guess = fn; };
 // The verse sheet: one verse (or passage) with its actions.
 export async function verseSheet(label, onChange) {
   const text = await verseText(label), saved = isSaved(label);
-  const s = sheet(`<p class="eyebrow">📖 ${esc(label)}</p><blockquote class="lib-src lib-verse">${esc(text)}<cite>KJV</cite></blockquote>
+  const s = sheet(`<p class="eyebrow">📖 ${esc(label)}</p><blockquote class="lib-src lib-verse">${esc(text)}</blockquote>
     <div class="lib-acts">
       <button class="lib-act ${saved ? 'on' : ''}" data-va="save"><i>${saved ? '★' : '☆'}</i>${saved ? 'Saved' : 'Save & highlight'}</button>
       <button class="lib-act" data-va="declaration"><i>🗣</i>Make a declaration</button>

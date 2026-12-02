@@ -33,6 +33,6 @@ export function wallItems() {
   if (!docs) return null;
   const counts = {}; docs.forEach(d => (d.prayed || []).forEach(k => { counts[k] = (counts[k] || 0) + 1; }));
   const minePrayed = new Set(me().prayed || []);
-  return docs.flatMap(d => (d.reqs || []).map(r => ({ ...r, uid: d.uid, key: `${d.uid}:${r.id}`, name: r.anon ? 'Someone' : (d.name || 'A brother'), mine: d.uid === conn.id, count: counts[`${d.uid}:${r.id}`] || 0, iPrayed: minePrayed.has(`${d.uid}:${r.id}`) })))
+  return docs.flatMap(d => (d.reqs || []).map(r => ({ ...r, uid: d.uid, key: `${d.uid}:${r.id}`, name: r.anon ? 'Someone' : (d.name || 'A member'), mine: d.uid === conn.id, count: counts[`${d.uid}:${r.id}`] || 0, iPrayed: minePrayed.has(`${d.uid}:${r.id}`) })))
     .sort((a, b) => (!!a.answered - !!b.answered) || b.at - a.at);
 }

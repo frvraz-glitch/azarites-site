@@ -195,7 +195,7 @@ function week() {
     + fold('Weekly review (Sunday, 10 minutes)', `<ul class="rs-plain"><li>How did I sleep, and how were my energy and mood, out of 10?</li><li>What helped this week? What got in the way?</li><li>One change for next week.</li></ul>`)
     + fold('Christmas, New Year and day 40', `<ul class="rs-plain"><li>Keep the wake time, the morning light and a walk. Let the rest flex.</li><li>Eat before a party: eggs, beef or fish with a raw plate. Bring a fruit platter or a salad you can eat, and hold water with lime and mint.</li><li>Leave when you planned to, so tomorrow's wake time holds.</li>
       <li><b>31 December, 20 minutes.</b> Look back over the year. Write ten things you are thankful for, and what you are leaving behind.</li>
-      <li><b>9 January, day 40, 45 minutes.</b> Look back over the 40 days. Finish “This year I am a man who…” five times. Choose three anchors to keep, and tell one person you trust. Bring other foods back one at a time, a few days apart.</li></ul>`)
+      <li><b>9 January, day 40, 45 minutes.</b> Look back over the 40 days. Finish “This year I am someone who…” five times. Choose three anchors to keep, and tell one person you trust. Bring other foods back one at a time, a few days apart.</li></ul>`)
     + NOTE;
 }
 

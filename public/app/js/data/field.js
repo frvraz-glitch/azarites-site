@@ -190,7 +190,7 @@ export const MODULES = [
   { id: 'setgoals', stage: 'goals', title: 'Simple goals for each pillar', min: 15, kind: 'goals',
     teach: [
       'Goals turn your vision into steps. Make them simple: clear (you know what it means), countable (you can tell when it\'s done), doable (in your current season), and dated.',
-      'Plan, and hold your plans humbly. "A man\'s heart plans his way, but the LORD directs his steps."',
+      'Plan, and hold your plans humbly. "A man’s heart plans his course, but the LORD determines his steps."',
       'Set one goal for each pillar, each with a first step. You can change them any time.',
     ],
     read: ['Proverbs 16:3', 'Proverbs 16:9', 'Philippians 3:13-14'],

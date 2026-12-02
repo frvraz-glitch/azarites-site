@@ -2,7 +2,7 @@
 // a kind return after a gap, calendar reminders, and the rhythm a client may choose to let their coach see.
 // Built from the app study in 🧠 Brain/6 Build/Coaching/Research - What Makes Health Faith Habit Apps Work 2026-11-26.md.
 // Stewardship, not performance: no streaks, no points, nothing lost on a missed day. A plan is held humbly
-// ("A man's heart deviseth his way: but the LORD directeth his steps", Proverbs 16:9, KJV).
+// ("A man’s heart plans his course, but the LORD determines his steps", Proverbs 16:9, BSB).
 import { state, save, day, todayKey } from './store.js';
 import { esc, PILLARS, PILLAR_IDS, sheet, closeSheet, toast, download, addDays, daysBetween, weekStart } from './ui.js';
 import { stepsDone } from './progress.js';
@@ -68,7 +68,7 @@ export function savePlanFields(root) {
 }
 
 const WHY = 'Deciding ahead of time when and where you will do something is associated with better follow-through (meta-analysis, Gollwitzer &amp; Sheeran 2006). A plan is a help, never a law.';
-const VERSE = '"A man\'s heart deviseth his way: but the LORD directeth his steps" (<a class="ref" href="#/faith/read/19/16/9">Proverbs 16:9</a>, KJV).';
+const VERSE = '"A man’s heart plans his course, but the LORD determines his steps" (<a class="ref" href="#/faith/read/19/16/9">Proverbs 16:9</a>).';
 
 // One practice: when, and its small version.
 export function planSheet(p, done) {
@@ -125,7 +125,7 @@ export function returnCard() {
   const p = PILLARS[state.profile.focus] ? state.profile.focus : 'faith';
   return `<section class="card return-card" style="--pc:${PILLARS[p].color}"><p class="eyebrow">Welcome back</p>
     <p class="h3">Nothing to catch up on. Begin again from here.</p>
-    <p class="small">"It is of the LORD's mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness" (<a class="ref" href="#/faith/read/24/3/22/23">Lamentations 3:22–23</a>, KJV).</p>
+    <p class="small">"Because of the loving devotion of the LORD we are not consumed, for His mercies never fail. They are new every morning; great is Your faithfulness!" (<a class="ref" href="#/faith/read/24/3/22/23">Lamentations 3:22–23</a>).</p>
     <p class="return-small"><span class="rp-p">${PILLARS[p].name} · one small step</span>${esc(smallFor(p))}</p>
     <div class="row gap wrap"><a class="btn primary grow" href="#/${p}">Take this step</a><a class="btn ghost" href="#/connect">Message my coach</a><button type="button" class="link small" data-back-hide>Not now</button></div></section>`;
 }
