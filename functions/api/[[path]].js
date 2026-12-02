@@ -288,6 +288,9 @@ on('POST', '/api/checkout', async c => {
       quantity: 1,
       price_data: { currency: cur, unit_amount: i.amount, product_data: { name: i.name }, ...(i.interval ? { recurring: { interval: i.interval } } : {}) },
     }])),
+    // Stripe's Managed Payments (Stripe as seller of record) is on by default for new accounts and needs a tax code
+    // on every product. Off unless MANAGED_PAYMENTS = "1" is set, so Aziel stays the seller and pays standard fees.
+    managed_payments: { enabled: c.env.MANAGED_PAYMENTS === '1' ? 'true' : 'false' },
   };
   if (c.env.STRIPE_TAX === '1') params.automatic_tax = { enabled: 'true' };
   if (u?.stripe_customer_id) {
