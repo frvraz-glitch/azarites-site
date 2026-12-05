@@ -380,11 +380,11 @@ input[type=range][id^="s-"]{height:44px;background:linear-gradient(var(--concret
       <div class="rites five">
         <article class="rite"><div class="img"><img src="assets/scenes/cross.webp" alt="A cross lit from within on a dark hill" loading="lazy" width="720" height="900"></div><div class="body"><span class="lab">RITE 01 · Spirit</span><h3>Faith</h3><p>An empty hand held out to a finished work.</p><span class="ref">Ephesians 2:8–9</span></div></article>
         <article class="rite"><div class="img"><img src="assets/scenes/face.webp" alt="A face lit in a dark room" loading="lazy" width="720" height="900"></div><div class="body"><span class="lab">RITE 02 · Soul</span><h3>Frame</h3><p>Renewed by mercy, not reinvented by willpower.</p><span class="ref">Romans 12:2</span></div></article>
-        <article class="rite"><div class="img"><img src="assets/scenes/heaven.webp" alt="A small figure before an open door of light" loading="lazy" width="720" height="900"></div><div class="body"><span class="lab">RITE 03 · Soma</span><h3>Fitness</h3><p>The body offered as worship, never idolised.</p><span class="ref">Romans 12:1</span></div></article>
+        <article class="rite"><div class="img"><img src="assets/scenes/heaven.webp" alt="A small figure before an open door of light" loading="lazy" width="720" height="900"></div><div class="body"><span class="lab">RITE 03 · Soma</span><h3>Fitness</h3><p>The body received as a gift, rest included.</p><span class="ref">Psalm 127:2</span></div></article>
         <article class="rite"><div class="img"><img src="assets/scenes/sea.webp" alt="Parted waters with a dry path through" loading="lazy" width="720" height="900"></div><div class="body"><span class="lab">RITE 04 · Steward</span><h3>Field</h3><p>Work as service, not a search for worth.</p><span class="ref">Ephesians 2:10</span></div></article>
-        <article class="rite"><div class="img"><img src="assets/scenes/pillar.webp" alt="A pillar of fire leading through the night" loading="lazy" width="720" height="900"></div><div class="body"><span class="lab">RITE 05 · Social</span><h3>Family</h3><p>Nobody sharpens himself.</p><span class="ref">Proverbs 27:17</span></div></article>
+        <article class="rite"><div class="img"><img src="assets/scenes/pillar.webp" alt="A pillar of fire leading through the night" loading="lazy" width="720" height="900"></div><div class="body"><span class="lab">RITE 05 · Social</span><h3>Family</h3><p>Nobody is sharpened alone.</p><span class="ref">Proverbs 27:17</span></div></article>
       </div>
-      <p class="flow">FAITH · FRAME · FITNESS · FAMILY · FIELD</p>
+      <p class="flow">FAITH · FRAME · FITNESS · FIELD · FAMILY</p>
       <p style="margin-top:14px;color:var(--muted);max-width:56ch;font-size:14.5px">Inside the five RITES sit 64 practices, each built on Scripture and honest about the evidence. RITES 30 is the place to begin.</p>
     </div>
   </section>
@@ -555,7 +555,7 @@ const FACES = [
   { id: 'frame', name: 'FRAME', sub: 'Your frame of mind', tip: 'Name the loudest lie in your head, then answer it with truth.', guide: 'habits' },
   { id: 'fitness', name: 'FITNESS', sub: 'Your body', tip: 'Stewardship, not a project. Train, walk and sleep before you optimise.', guide: 'habits' },
   { id: 'field', name: 'FIELD', sub: 'Your field of service', tip: 'One 45-minute block on the thing you keep avoiding. Phone in another room.', guide: 'rites30' },
-  { id: 'family', name: 'FAMILY', sub: 'Your people', tip: 'Nobody sharpens himself. Message one friend today: how are you, really?', guide: 'rites30' },
+  { id: 'family', name: 'FAMILY', sub: 'Your people', tip: 'Nobody is sharpened alone. Message one friend today: how are you, really?', guide: 'rites30' },
 ];
 const VERSES = [
   ['Therefore I urge you, brothers, on account of God’s mercy, to offer your bodies as living sacrifices, holy and pleasing to God, which is your spiritual service of worship.', 'Romans 12:1'],
@@ -663,7 +663,7 @@ $('lead').addEventListener('submit', async e => {
     $('done-d').textContent = how === 'sent' ? 'Check your inbox in a few minutes (and your spam folder, just in case).' : 'Saved. In this preview nothing is emailed yet.';
     $('done-a').innerHTML = current.file ? `<a class="btn glory" href="${current.file}" target="_blank" rel="noopener">Open ${current.title}</a>` : '';
     $('lead').reset();
-  } catch (err) { $('f-msg').textContent = err && err.message === 'not-configured' ? 'Sign-ups open soon. Follow @azarites for the launch.' : 'That didn’t go through. Check your connection and try again.'; }
+  } catch (err) { $('f-msg').textContent = err && err.message === 'not-configured' ? 'Thank you. Enquiries are by email for now: hello@azarites.com. Or start free with RITES 30 at azarites.com/rites30/.' : 'That didn’t go through. Check your connection and try again.'; }
   finally { $('f-go').disabled = false; }
 });
 
