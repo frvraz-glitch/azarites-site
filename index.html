@@ -376,7 +376,7 @@ input[type=range][id^="s-"]{height:44px;background:linear-gradient(var(--concret
     <div class="in">
       <p class="lab kicker">The RITES</p>
       <h2 id="rites-h">Five RITES. One <span class="gold">direction.</span></h2>
-      <p style="margin-top:20px;color:var(--muted);max-width:56ch">Rites of passage for a scattered, disconnected world, where so many crave a call to maturity, belonging and responsibility that matters. Each RITE is one part of a man’s life, and each one is grace first: you are loved, not earned.</p>
+      <p style="margin-top:20px;color:var(--muted);max-width:56ch">Rites of passage for a scattered, disconnected world, where so many crave a call to maturity, belonging and responsibility that matters. Each RITE is one part of a disciple’s life, and each one is grace first: you are loved, not earned.</p>
       <div class="rites five">
         <article class="rite"><div class="img"><img src="assets/scenes/cross.webp" alt="A cross lit from within on a dark hill" loading="lazy" width="720" height="900"></div><div class="body"><span class="lab">RITE 01 · Spirit</span><h3>Faith</h3><p>An empty hand held out to a finished work.</p><span class="ref">Ephesians 2:8–9</span></div></article>
         <article class="rite"><div class="img"><img src="assets/scenes/face.webp" alt="A face lit in a dark room" loading="lazy" width="720" height="900"></div><div class="body"><span class="lab">RITE 02 · Soul</span><h3>Frame</h3><p>Renewed by mercy, not reinvented by willpower.</p><span class="ref">Romans 12:2</span></div></article>
@@ -600,7 +600,7 @@ function drawTemple() {
   if (!touched) return;
   const low = FACES.reduce((a, f) => score[f.id] < score[a.id] ? f : a, FACES[0]); const spread = Math.max(...v) - Math.min(...v); const avg = v.reduce((a, b) => a + b) / FACES.length;
   const strong = spread < .05 && avg > .85;
-  $('advice').textContent = strong ? 'Strong across the board. Keep your floors and help another man build his.' : low.id === 'frame' && score.frame <= 2 ? 'Your mind sounds heavy right now. You don’t have to carry it alone: talk to someone you trust today, or call Lifeline on 13 11 14.' : `${low.name.charAt(0) + low.name.slice(1).toLowerCase()} is your quietest RITE. ${low.tip}`;
+  $('advice').textContent = strong ? 'Strong across the board. Keep your floors and help another brother or sister build theirs.' : low.id === 'frame' && score.frame <= 2 ? 'Your mind sounds heavy right now. You don’t have to carry it alone: talk to someone you trust today, or call Lifeline on 13 11 14.' : `${low.name.charAt(0) + low.name.slice(1).toLowerCase()} is your quietest RITE. ${low.tip}`;
   const g = GUIDES.find(x => x.id === low.guide); const b = $('advice-btn'); b.dataset.guide = strong || g.status === 'Coming soon' ? 'audit' : g.id;
   b.hidden = low.id === 'frame' && score.frame <= 2;
   b.textContent = b.dataset.guide === 'audit' ? 'Book the free Alignment Audit' : `Get ${g.title}, free`;
