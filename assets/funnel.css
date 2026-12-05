@@ -85,6 +85,15 @@ h3{font-size:clamp(19px,2vw,23px);font-weight:700;line-height:1.1}
 .rcard>p:not(.lab){color:var(--muted)}
 .rcard .v{margin-top:6px;font-size:17px}
 .rcard .btn{justify-self:start;margin-top:6px}
+.visgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:24px}
+.visgrid.cards{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.vis{margin:0;display:grid;gap:10px}
+.vis a{display:block;border:1px solid var(--concrete);transition:border-color .2s}
+.vis a:hover,.vis a:focus-visible{border-color:var(--muted)}
+.vis img{display:block;width:100%;height:auto}
+.vis figcaption{font-size:14px;color:var(--muted)}
+.vis figcaption .lab{display:block;font-size:11px;margin-bottom:2px}
+@media (max-width:420px){.visgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 
 .hero-s.bio .in{display:grid;justify-items:center;text-align:center;gap:14px}
 .bio .bmark{width:80px;height:auto}
