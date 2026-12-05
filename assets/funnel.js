@@ -18,8 +18,8 @@ const FALLBACK = {
   'rite-faith': '/assets/guides/rites/Rite-01-Faith.pdf',
   'rite-frame': '/assets/guides/rites/Rite-02-Frame.pdf',
   'rite-fitness': '/assets/guides/rites/Rite-03-Fitness.pdf',
-  'rite-family': '/assets/guides/rites/Rite-04-Family.pdf',
-  'rite-field': '/assets/guides/rites/Rite-05-Field.pdf',
+  'rite-family': '/assets/guides/rites/Rite-05-Family.pdf',
+  'rite-field': '/assets/guides/rites/Rite-04-Field.pdf',
 };
 
 async function send(f, download) {
