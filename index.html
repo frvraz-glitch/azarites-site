@@ -533,7 +533,7 @@ input[type=range][id^="s-"]{height:44px;background:linear-gradient(var(--concret
 const SETTINGS = {
   provider: 'kit',         // 'kit' | 'formspree' | ''  (Kit chosen 5 Nov; add kitFormId once the form exists)
   kitFormId: '10254409',    // Kit form "Newsletter site": RITES 30, the other free RITES and the waitlist
-  kitEnquiryFormId: '',     // Kit form: RITES enquiry
+  kitEnquiryFormId: '10254409', // 17 Dec 2026: same Kit form; rite_download 'enquiry-<topic>' marks an enquiry
   formspreeEndpoint: '',
   social: {
     az:   { name: 'AzAgape', handle: '@azagape', line: 'The founder’s voice: testimony, the Word made plain and the daily rhythm. Loved, not earned.', links: { Instagram: 'https://instagram.com/azagape' } },
@@ -660,7 +660,7 @@ $('lead').addEventListener('submit', async e => {
     const how = await submitLead(lead);
     $('lead').hidden = true; $('done').hidden = false;
     $('done-h').textContent = current.id === 'waitlist' ? 'You’re on the list.' : current.status === 'Coming soon' ? 'You’ll be first to know.' : `${lead.first_name}, it’s yours.`;
-    $('done-d').textContent = how === 'sent' ? 'Check your inbox in a few minutes (and your spam folder, just in case).' : 'Saved. In this preview nothing is emailed yet.';
+    $('done-d').textContent = how === 'sent' ? 'Open it below, and keep this page handy.' : 'Saved. In this preview nothing is emailed yet.';
     $('done-a').innerHTML = current.file ? `<a class="btn glory" href="${current.file}" target="_blank" rel="noopener">Open ${current.title}</a>` : '';
     $('lead').reset();
   } catch (err) { $('f-msg').textContent = err && err.message === 'not-configured' ? 'Thank you. Enquiries are by email for now: hello@azarites.com. Or start free with RITES 30 at azarites.com/rites30/.' : 'That didn’t go through. Check your connection and try again.'; }
@@ -671,7 +671,7 @@ $('lead').addEventListener('submit', async e => {
 async function submitEnquiry(q) {
   const preview = !!(window.claude && window.claude.use);
   if (SETTINGS.provider === 'kit' && SETTINGS.kitEnquiryFormId) {
-    const body = new URLSearchParams({ email_address: q.email, first_name: q.first_name, 'fields[phone]': q.phone, 'fields[location]': q.location, 'fields[enquiry_topic]': q.topic, 'fields[rites_focus]': q.pillar, 'fields[enquiry_message]': q.message, 'fields[weekly_letter]': q.weekly_letter ? 'yes' : 'no' });
+    const body = new URLSearchParams({ email_address: q.email, first_name: q.first_name, 'fields[rite_download]': 'enquiry-' + (q.topic || 'other'), 'fields[lead_source]': 'azarites.com home', 'fields[phone]': q.phone, 'fields[location]': q.location, 'fields[enquiry_topic]': q.topic, 'fields[rites_focus]': q.pillar, 'fields[enquiry_message]': q.message, 'fields[weekly_letter]': q.weekly_letter ? 'yes' : 'no' });
     const r = await fetch(`https://app.kit.com/forms/${SETTINGS.kitEnquiryFormId}/subscriptions`, { method: 'POST', body, headers: { Accept: 'application/json' } }); if (!r.ok) throw new Error('kit'); return 'sent';
   }
   if (!preview) throw new Error('not-configured');
@@ -687,7 +687,7 @@ $('enq').addEventListener('submit', async e => {
   try {
     const how = await submitEnquiry(q);
     $('enq').hidden = true; $('enq-done').hidden = false; $('enq-done-h').textContent = `Thank you, ${q.first_name}.`;
-    $('enq-done-d').textContent = how === 'sent' ? 'We have your enquiry and will reply by email. Check your inbox for a confirmation.' : how === 'stored' ? 'Saved to the preview inbox at the bottom of this page. Nothing is emailed from the preview.' : 'This preview could not save it. Nothing was sent.';
+    $('enq-done-d').textContent = how === 'sent' ? 'We have your enquiry. Aziel will reply by email.' : how === 'stored' ? 'Saved to the preview inbox at the bottom of this page. Nothing is emailed from the preview.' : 'This preview could not save it. Nothing was sent.';
     $('enq').reset(); loadInbox();
   } catch (err) { $('e-out').textContent = err && err.message === 'not-configured' ? 'Enquiries open soon. Message @azarites on Instagram in the meantime.' : 'That didn’t go through. Check your connection and try again.'; }
   finally { $('e-go').disabled = false; }
