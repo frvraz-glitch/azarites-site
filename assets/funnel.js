@@ -70,6 +70,11 @@ if (window.AZ_THANKS) {
       : 'Aziel will reply by email with a time that suits. In the meantime, RITES 30 is free.';
     first.textContent = 'Get RITES 30'; first.href = '/rites30/';
   }
+  // 16 Dec 2026: don't offer the step they just took. After the Audit, step 2 is RITES 30; after a consult request, step 3 is the founding waitlist.
+  const steps = document.querySelectorAll('#t-steps li');
+  const swap = (li, b, p, href) => { if (!li) return; li.querySelector('b').textContent = b; li.querySelector('p').textContent = p; li.querySelector('a').href = href; };
+  if (r === 'audit') swap(steps[1], 'Start RITES 30', 'Thirty days, one small act a day, across the five RITES. Free.', '/rites30/');
+  if (r === 'consult') swap(steps[2], 'Join the founding waitlist', 'Hear first when founding places open. Nothing is charged by joining.', '/founding/');
 }
 
 /* Sow: hidden until a giving link is set. */
