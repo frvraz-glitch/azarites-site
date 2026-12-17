@@ -20,6 +20,7 @@ const FALLBACK = {
   'rite-fitness': '/assets/guides/rites/Rite-03-Fitness.pdf',
   'rite-family': '/assets/guides/rites/Rite-05-Family.pdf',
   'rite-field': '/assets/guides/rites/Rite-04-Field.pdf',
+  'azagape-loved': '/assets/guides/AZAGAPE-Loved-Not-Earned.pdf',
 };
 
 async function send(f, download) {
