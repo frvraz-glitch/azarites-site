@@ -6,8 +6,26 @@ const SOW = { enabled: false, url: '' };   // turn on when Aziel chooses a givin
 
 const SOURCES = { dm: 'instagram-dm', azagape: 'azagape', bio: 'azarites-bio', yt: 'youtube', email: 'email' };
 const qs = new URLSearchParams(location.search);
+
+/* 19 Dec 2026: one bio page per account, used on every platform.
+   Put ?p=tt (or ig, fb, yt, th) on the bio link in each platform's profile,
+   and every link on the page carries it, so Kit shows which platform each sign-up came from,
+   for example lead_source "azagape-tiktok". With no ?p= nothing changes. */
+const PLATFORMS = { ig: 'instagram', tt: 'tiktok', fb: 'facebook', yt: 'youtube', th: 'threads' };
+if (document.body && document.body.classList.contains('bio') && PLATFORMS[qs.get('p')]) {
+  const plat = PLATFORMS[qs.get('p')];
+  document.querySelectorAll('.blinks a[href^="/"]').forEach(a => {
+    const u = new URL(a.getAttribute('href'), location.origin);
+    const base = u.searchParams.get('src');
+    if (!base || u.pathname.endsWith('.pdf') || u.pathname.endsWith('.jpg')) return;
+    u.searchParams.set('src', base + '-' + plat);
+    a.setAttribute('href', u.pathname + u.search);
+  });
+}
+
 const src = qs.get('src');
-const leadSource = SOURCES[src] || (src ? String(src).slice(0, 40) : 'azarites.com');
+const srcBase = src ? String(src).split('-')[0] : '', srcPlat = src && src.includes('-') ? String(src).split('-').slice(1).join('-') : '';
+const leadSource = SOURCES[src] || (SOURCES[srcBase] && srcPlat ? SOURCES[srcBase] + '-' + srcPlat : (src ? String(src).slice(0, 40) : 'azarites.com'));
 const store = (k, v) => { try { v === undefined ? null : sessionStorage.setItem(k, v); return sessionStorage.getItem(k); } catch { return null; } };
 if (src) store('az_src', leadSource);
 const source = store('az_src') || leadSource;
