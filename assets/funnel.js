@@ -49,9 +49,12 @@ document.querySelectorAll('form.eform[data-download]').forEach(f => {
     } catch (err) {
       go.disabled = false;
       const pdf = FALLBACK[download];
+      // 17 Dec 2026: a consultation request must never be lost, so offer a second way to reach Aziel.
       msg.innerHTML = pdf
         ? 'We couldn’t reach our mail service just now. <a href="' + pdf + '">Open it here</a>, and try again later for the emails.'
-        : 'We couldn’t reach our mail service just now. Please try again in a minute.';
+        : download === 'consult'
+          ? 'We couldn’t reach our mail service just now. Try again in a minute, or message <a href="https://instagram.com/azagape" target="_blank" rel="noopener">@azagape</a> on Instagram with the times that suit.'
+          : 'We couldn’t reach our mail service just now. Please try again in a minute.';
     }
   });
 });
