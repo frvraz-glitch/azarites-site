@@ -333,13 +333,13 @@ input[type=range][id^="s-"]{height:44px;background:linear-gradient(var(--concret
         <p>You’ve got focus and grit, but your relationships have gone cold.</p>
         <p>Your work is thriving, but you haven’t been to church in months.</p>
       </div>
-      <p class="punch">Most of us don’t need more motivation. They need to be <b class="gold">formed</b>.</p>
+      <p class="punch">Most of us don’t need more motivation. We need to be <b class="gold">formed</b>.</p>
     </div>
   </section>
 
   <section class="band raised" id="rites30" aria-labelledby="r30-h">
     <div class="in">
-      <p class="lab kicker">RITES 30 · the first cohort begins 1 January</p>
+      <p class="lab kicker">RITES 30 · on pause, no new date yet</p>
       <h2 id="r30-h">Thirty days. Five RITES. One <span class="gold">rhythm.</span></h2>
       <p style="max-width:54ch;margin-top:18px;color:var(--muted)">One small act a day, for the disciple who is strong in one room of life and absent in the next. Every week touches all five RITES and gets a little heavier. Free.</p>
       <ol class="r30w" aria-label="The week">
@@ -353,7 +353,7 @@ input[type=range][id^="s-"]{height:44px;background:linear-gradient(var(--concret
       </ol>
       <p class="lab" style="margin-top:26px">Week 1 Begin · Week 2 Build · Week 3 Bear · Week 4 Bring a friend</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px">
-        <a class="btn glory" href="/rites30/">Get RITES 30, free</a>
+        <a class="btn glory" href="/audit/">Take the Alignment Audit, free</a>
         <a class="btn" href="#enquire" data-topic="rites30">Ask about RITES 30</a>
       </div>
       <p style="max-width:60ch;margin-top:22px;color:var(--muted);font-size:14px">Nothing in the thirty days earns you anything with God. It is formation and everyday habit, not medical or mental-health treatment.</p>
@@ -385,7 +385,7 @@ input[type=range][id^="s-"]{height:44px;background:linear-gradient(var(--concret
         <article class="rite"><div class="img"><img src="assets/scenes/pillar.webp" alt="A pillar of fire leading through the night" loading="lazy" width="720" height="900"></div><div class="body"><span class="lab">RITE 05 · Social</span><h3>Family</h3><p>Nobody is sharpened alone.</p><span class="ref">Proverbs 27:17</span></div></article>
       </div>
       <p class="flow">FAITH · FRAME · FITNESS · FIELD · FAMILY</p>
-      <p style="margin-top:14px;color:var(--muted);max-width:56ch;font-size:14.5px">Inside the five RITES sit 64 practices, each built on Scripture and honest about the evidence. RITES 30 is the place to begin.</p>
+      <p style="margin-top:14px;color:var(--muted);max-width:56ch;font-size:14.5px">Inside the five RITES sit 64 practices, each built on Scripture and honest about the evidence. The Alignment Audit is the place to begin.</p>
     </div>
   </section>
 
@@ -495,7 +495,7 @@ input[type=range][id^="s-"]{height:44px;background:linear-gradient(var(--concret
 
   <section class="band wait" aria-labelledby="wait-h">
     <div class="in">
-      <div><p class="lab kicker">RITES 30 · begins 1 January 2027</p><h2 id="wait-h" style="max-width:14ch">Ready to stop living in <span class="gold">fragments?</span></h2></div>
+      <div><p class="lab kicker">The five RITES · free to begin</p><h2 id="wait-h" style="max-width:14ch">Ready to stop living in <span class="gold">fragments?</span></h2></div>
       <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn glory" href="#enquire" data-topic="rites30">Enquire about the RITES</a><button class="btn" type="button" data-guide="waitlist">Join the waitlist</button></div>
     </div>
   </section>
@@ -548,7 +548,7 @@ const GUIDES = [
   { id: 'reset', title: 'The Morning Reset', kind: 'Protocol', scene: 'sea', blurb: 'Twenty minutes that face your day toward God before the feed. Step by step, with timings.', status: 'Coming soon', file: null },
   { id: 'fasting', title: 'Prayer and Fasting 101', kind: 'RITE', scene: 'mount', blurb: 'A beginner’s RITE for fasting the biblical way, with the safety notes that matter.', status: 'Coming soon', file: null },
   { id: 'wallpaper', title: 'Hidden with Christ', kind: 'Phone wallpaper', scene: 'tomb', blurb: 'A lock screen for your identity: Colossians 3:3 under the clock, every time you pick up your phone.', status: 'Ready', file: 'assets/guides/Azarites-Wallpaper-Hidden-With-Christ.jpg' },
-  { id: 'waitlist', title: 'RITES 30 waitlist', kind: 'RITE', hidden: true, blurb: 'RITES 30 begins 1 January 2027, and it begins with who you are in Christ.', status: 'Waitlist', file: null },
+  { id: 'waitlist', title: 'RITES 30 waitlist', kind: 'RITE', hidden: true, blurb: 'RITES 30 is on pause, with no new date yet. Join the list to hear first when it returns.', status: 'Waitlist', file: null },
 ];
 const FACES = [
   { id: 'faith', name: 'FAITH', sub: 'Your walk with God', tip: 'Start where everything starts: ten minutes in the Word before the phone.', guide: 'rites30' },
@@ -624,7 +624,7 @@ const dlg = $('dlg'); let current = null; let db = null;
 const dbReady = (async () => { try { db = window.claude ? await window.claude.use('db') : null; } catch { db = null; } })();
 function open(id) {
   current = GUIDES.find(g => g.id === id) || GUIDES[0];
-  $('dlg-k').textContent = current.id === 'waitlist' ? 'RITES 30 · 1 January' : current.status === 'Coming soon' ? 'Coming soon' : 'Free ' + current.kind.split(' ·')[0].replace(/^[A-Z][a-z]/, m => m.toLowerCase());
+  $('dlg-k').textContent = current.id === 'waitlist' ? 'RITES 30 · on pause' : current.status === 'Coming soon' ? 'Coming soon' : 'Free ' + current.kind.split(' ·')[0].replace(/^[A-Z][a-z]/, m => m.toLowerCase());
   $('dlg-h').textContent = current.id === 'waitlist' ? 'Join the waitlist' : current.status === 'Coming soon' ? `Be first to get ${current.title}` : `Get ${current.title}`;
   $('dlg-d').textContent = current.blurb; $('lead').hidden = false; $('done').hidden = true; $('f-msg').textContent = '';
   if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
